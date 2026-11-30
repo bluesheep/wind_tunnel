@@ -2,6 +2,7 @@
 """Print size, volume and solid mass for STL files. No dependencies.
 
 Usage: python3 scripts/stlinfo.py out/*.stl
+       python3 scripts/stlinfo.py --mm3 file.stl     (volume in mm3 only, for scripts)
 Flags a part whose lowest point is not on Z=0 (it is not modelled in print orientation).
 """
 import struct
@@ -30,6 +31,15 @@ def triangles(path):
                 pts = []
 
 
+def volume_mm3(path):
+    vol = 0.0
+    for a, b, c in triangles(path):
+        vol += (a[0] * (b[1] * c[2] - b[2] * c[1])
+                - a[1] * (b[0] * c[2] - b[2] * c[0])
+                + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0
+    return abs(vol)
+
+
 def info(path):
     lo = [float("inf")] * 3
     hi = [float("-inf")] * 3
@@ -54,6 +64,10 @@ def info(path):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--mm3"]:
+        p = sys.argv[2] if len(sys.argv) > 2 else ""
+        print(f"{volume_mm3(p):.3f}" if Path(p).is_file() and Path(p).stat().st_size else "0.000")
+        sys.exit(0)
     files = [f for f in sys.argv[1:] if Path(f).is_file()]
     if not files:
         sys.exit("no STL files (run make first)")

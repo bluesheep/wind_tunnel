@@ -29,6 +29,9 @@ module rbox(size, r = 0, bottom = FOOT_CHAMFER, top = 0, center = false) {
         }
 }
 
+// Apply a 4x4 placement matrix (as used with multmatrix) to a point.
+function m_apply(m, p) = let(r = m * [p.x, p.y, p.z, 1]) [r[0], r[1], r[2]];
+
 // Engraved label cutter: place on a top face (z = 0 is the face), cuts depth down.
 module label(txt, size = 4, depth = 0.4, halign = "center") {
     translate([0, 0, -depth])

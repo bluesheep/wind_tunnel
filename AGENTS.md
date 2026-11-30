@@ -14,6 +14,9 @@ Goal: **every part can be regenerated exactly, and nothing is designed twice.**
 5. **Model in print orientation.** The file renders the part sitting on Z=0 exactly as it goes on the bed. Nobody rotates parts in the slicer.
 6. **Variants are parameter sets, not copies.** Use `parts/<name>.json` (OpenSCAD customizer sets) and `make variant`. Never copy-paste a `.scad` to change a number.
 7. **Every print gets a line in `docs/print-log.md`:** date, part, git commit, material, profile, result, what changed.
+8. **Bought parts are modelled once, in `lib/vitamins/`,** from the maker's drawing (source URL in the file header). Cases are designed around these models, never around numbers retyped into a part.
+9. **Multi-part designs share one geometry file** (`parts/<project>/common.scad`) and have an assembly in `assemblies/` that must pass `make clash`.
+10. **Every bought part needs a straight path in.** Write the assembly order in `common.scad`. The clash check sweeps each group along its insertion path, as well as checking the final position. Nothing may overhang a part's footprint: no ledges, hooks or lips sticking into the cavity. Put them inside the wall thickness. Ports and connectors that pass through a wall get open-topped slots, not holes, unless the part can go in from outside.
 
 ---
 
@@ -143,11 +146,15 @@ lib/
   all.scad           include this from every part
   printer.scad       machine + measured fits (single source of truth)
   fit.scad           holes, screws, nuts, inserts, pegs, dowels
-  shapes.scad        rounded/chamfered boxes, 2D helpers
+  shapes.scad        rounded/chamfered boxes, 2D helpers, labels
+  vitamins/          models of bought parts (boards, sensors, connectors)
 parts/
   _template.scad     copy this to start a part
-  <name>.scad        one printable part per file
+  <name>.scad        one printable part per file, in print orientation
   <name>.json        optional variants (customizer parameter sets)
+  <project>/common.scad   shared geometry for a multi-part design (not built directly)
+assemblies/
+  <project>.scad     printed parts + vitamins; MODE view / section / clash. Never printed.
 calibration/
   fit_test.scad      prints once per material to fill in printer.scad
 scripts/
@@ -171,6 +178,7 @@ out/                 generated, git-ignored
    - Look at `out/<name>.png`. Part sits flat on Z=0, correct way up.
    - `make info` shows the expected size and a sane mass
    - No overhang over 45° unless the header says supports are needed
+   - Parts that hold bought parts: `make clash` says `ok`, and `make out/<project>.png` looks right
 7. Report to the user: file, material, profile, orientation, supports, hardware list, size, mass, then `open -a ElegooSlicer out/<name>.stl`.
 8. After printing: add a line to `docs/print-log.md`. If a fit was off, change `lib/printer.scad` and say which calibration it came from.
 
@@ -183,6 +191,7 @@ make                       # build every part and calibration piece to out/*.stl
 make out/foo.stl           # build one part
 make out/foo.png           # render a preview image (agents: look at this)
 make info                  # size, volume, mass for every STL in out/
+make clash                 # every assembly: no overlap when assembled, or on the way in
 make variant PART=foo SET=long   # build parts/foo.scad with set "long" from parts/foo.json
 make clean
 open -a ElegooSlicer out/foo.stl

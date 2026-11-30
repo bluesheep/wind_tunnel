@@ -2,28 +2,41 @@
 # make out/<name>.stl                build one
 # make out/<name>.png                preview image
 # make info                          size / volume / mass of everything in out/
+# make clash                         check every assembly for printed-vs-bought overlaps
 # make variant PART=<name> SET=<set> build a parameter set from <name>.json
 # make clean
 
 OPENSCAD ?= openscad
 PYTHON   ?= python3
 
-vpath %.scad parts calibration
+vpath %.scad parts calibration assemblies
 
 SRC   := $(filter-out parts/_template.scad,$(wildcard parts/*.scad calibration/*.scad))
 NAMES := $(basename $(notdir $(SRC)))
-LIB   := $(wildcard lib/*.scad)
+ASSY  := $(basename $(notdir $(wildcard assemblies/*.scad)))
+LIB   := $(wildcard lib/*.scad lib/vitamins/*.scad parts/*/*.scad)
 
 SCAD_FLAGS := -q --hardwarnings --backend=Manifold
 STL_FLAGS  := $(SCAD_FLAGS) --export-format binstl
 PNG_FLAGS  := $(SCAD_FLAGS) --camera=0,0,0,60,0,30,0 --viewall --autocenter \
               --imgsize=1200,900 --colorscheme=Tomorrow
 
-.PHONY: all png info variant clean
+.PHONY: all png info variant clash clean
 
 all: $(NAMES:%=out/%.stl)
 
-png: $(NAMES:%=out/%.png)
+png: $(NAMES:%=out/%.png) $(ASSY:%=out/%.png)
+
+# Every assembly in clash mode (printed parts intersected with bought parts) must have
+# zero volume. Faces that only touch (a board on its rails) give < 0.01 mm3.
+clash: | out
+	@fail=0; for a in $(ASSY); do \
+	  rm -f out/clash_$$a.stl; \
+	  $(OPENSCAD) $(STL_FLAGS) -D 'MODE="clash"' -o out/clash_$$a.stl assemblies/$$a.scad 2>/dev/null; \
+	  v=$$($(PYTHON) scripts/stlinfo.py --mm3 out/clash_$$a.stl); \
+	  if awk "BEGIN{exit !($$v > 0.01)}"; then echo "CLASH  $$a: $$v mm3, see out/clash_$$a.stl"; fail=1; \
+	  else echo "ok     $$a ($$v mm3)"; rm -f out/clash_$$a.stl; fi; \
+	done; exit $$fail
 
 out:
 	mkdir -p out
