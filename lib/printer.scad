@@ -18,18 +18,23 @@ LAYER_H      = 0.20;                 // "0.20mm Standard @Elegoo CC2 0.4 nozzle"
 
 // ---- Fits -----------------------------------------------------------------
 // Gap PER SIDE between two PRINTED parts, mm.
-// STARTING VALUES — replace with results from calibration/fit_test.scad.
+// PLA:  measured, fit_test 2026-11-30 (commit eef863e, 0.20mm Standard). Peg printed Ø7.90.
+//       tight/slide/loose = smallest hole label with that fit. press and pip were not
+//       directly testable: press is below the smallest hole (0.05 was already tight),
+//       pip = slide + 0.20.
+// PETG: STARTING VALUES — replace with results from calibration/fit_test.scad.
 //            fit       PLA    PETG
-FIT_TABLE = [["press",  0.05,  0.10],
-             ["tight",  0.10,  0.15],
-             ["slide",  0.20,  0.25],
-             ["loose",  0.30,  0.35],
-             ["pip",    0.40,  0.50]];   // print-in-place moving parts
+FIT_TABLE = [["press",  0.00,  0.10],   // PLA: extrapolated, not measured
+             ["tight",  0.05,  0.15],
+             ["slide",  0.10,  0.25],
+             ["loose",  0.15,  0.35],
+             ["pip",    0.30,  0.50]];   // print-in-place moving parts
 
 // Vertical holes print undersize. Amount added to the DIAMETER of holes that
 // take metal parts (screws, rods, bearings, dowels).
-// STARTING VALUES — measure with calibration/fit_test.scad row B.
-HOLE_SHRINK = [["PLA", 0.15], ["PETG", 0.20]];
+// PLA:  measured, fit_test 2026-11-30 row B: Ø3 -> 2.94, Ø5 -> 4.94, Ø8 -> 7.95 (mean 0.057).
+// PETG: STARTING VALUE — measure with calibration/fit_test.scad row B.
+HOLE_SHRINK = [["PLA", 0.06], ["PETG", 0.20]];
 
 // Bottom-edge chamfer that cancels elephant's foot.
 FOOT_CHAMFER = 0.4;
