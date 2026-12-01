@@ -9,6 +9,7 @@ STOCK_SCREWS  = [["M3", ["socket", "csk", "dome"]],  // head types on hand per s
                  ["M4", ["socket"]],
                  ["M5", ["socket"]]];
 STOCK_INSERTS = ["M3"];
+STOCK_TNUTS   = ["M5"];                              // drop-in / hammer, for 2020 profile
 STOCK_LENGTHS = [6, 8, 10, 12, 16, 20, 25, 30, 35, 40];  // mm, ISO preferred lengths
 
 function in_list(x, l) = len([for (e = l) if (e == x) 1]) > 0;
@@ -99,6 +100,21 @@ module screw_hole(size, h, head = "socket", head_depth = undef) {
         dc = hole_d(m_clear(size));
         translate([0, 0, h - (D - dc) / 2])
             cylinder(d1 = dc, d2 = D, h = (D - dc) / 2 + EPS);
+    }
+}
+
+// screw_hole() with a horizontal axis: along +X from x = 0 to h, head recess at x = h.
+// Teardrop sections point up (+Z), so it prints without support.
+module screw_hole_horiz(size, h, head = "socket", head_depth = undef) {
+    _check_screw(size, head);
+    assert(head == "socket" || head == "dome" || head == "none",
+           "screw_hole_horiz: countersunk heads need a vertical hole");
+    translate([h / 2, 0, 0]) hole_horiz(m_clear(size), h);
+    if (head != "none") {
+        dia = head == "socket" ? m_head_d(size) : m_dome_d(size);
+        hh  = head == "socket" ? m_head_h(size) : m_dome_h(size);
+        hd  = is_undef(head_depth) ? hh + 0.2 : head_depth;
+        translate([h - hd / 2, 0, 0]) hole_horiz(dia + 2 * gap("loose"), hd);
     }
 }
 

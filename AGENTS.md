@@ -106,6 +106,7 @@ On hand (source of truth: `STOCK_*` tables at the top of `lib/fit.scad`):
 | M3 head types | Socket cap (`"socket"`), countersunk (`"csk"`), domed button/pan (`"dome"`) |
 | M4, M5 head types | Socket cap |
 | Heat-set inserts | M3 only |
+| T-nuts (2020 profile) | M5 drop-in / hammer (`STOCK_TNUTS`) |
 
 1. **Default joint: M3 bolt into an M3 heat-set insert** (`screw_hole()` + `insert_hole()`).
 2. Use M4/M5 only where load needs it. There are no M4/M5 inserts: through-bolt with a nut (`nut_trap()`), or ask the user.
@@ -161,6 +162,7 @@ scripts/
   stlinfo.py         bounding box, volume, mass of an STL
 docs/
   print-log.md       every print, what happened, what changed
+  wind-tunnel.md     the rig, parts already on it, open items, lessons (read first)
 out/                 generated, git-ignored
 ```
 
@@ -168,7 +170,7 @@ out/                 generated, git-ignored
 
 ## 6. Workflow for a new part
 
-1. Read `lib/` (all four files are short).
+1. Read `lib/` (all four files are short) and `docs/wind-tunnel.md`.
 2. `cp parts/_template.scad parts/<name>.scad`. Names: lowercase, underscores, noun first (`fan_mount_80mm`, `tube_clamp_25mm`).
 3. Fill the header: purpose, material and why, profile, orientation, supports, hardware, status.
 4. Put every dimension in the `/* [Parameters] */` block with units.

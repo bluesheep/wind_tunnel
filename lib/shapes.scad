@@ -32,10 +32,31 @@ module rbox(size, r = 0, bottom = FOOT_CHAMFER, top = 0, center = false) {
 // Apply a 4x4 placement matrix (as used with multmatrix) to a point.
 function m_apply(m, p) = let(r = m * [p.x, p.y, p.z, 1]) [r[0], r[1], r[2]];
 
+// 4x4 placement matrices, to build placements that m_apply() can also use.
+function m_tr(v) = [[1, 0, 0, v.x], [0, 1, 0, v.y], [0, 0, 1, v.z], [0, 0, 0, 1]];
+function m_rx(a) = [[1, 0, 0, 0], [0, cos(a), -sin(a), 0], [0, sin(a), cos(a), 0], [0, 0, 0, 1]];
+
 // Engraved label cutter: place on a top face (z = 0 is the face), cuts depth down.
 module label(txt, size = 4, depth = 0.4, halign = "center") {
     translate([0, 0, -depth])
         linear_extrude(height = depth + EPS)
             text(txt, size = size, halign = halign, valign = "baseline",
                  font = "Liberation Sans:style=Bold");
+}
+
+// Elephant's-foot relief for a part whose bed face is not a plain box: insets the first
+// two layers of the children's footprint by c and c/2 (a stepped chamfer).
+// Use on the part in print orientation, sitting on z = 0.
+module foot_relief(c = FOOT_CHAMFER, layer = LAYER_H, big = 1000) {
+    difference() {
+        children();
+        for (i = [0, 1])
+            translate([0, 0, i == 0 ? -1 : layer])
+                linear_extrude(i == 0 ? 1 + layer + EPS : layer)
+                    difference() {
+                        square(big, center = true);
+                        offset(delta = -c * (2 - i) / 2)
+                            projection(cut = true) translate([0, 0, -layer / 2]) children();
+                    }
+    }
 }
