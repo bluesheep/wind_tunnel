@@ -16,12 +16,16 @@ Update it when a part is finished or something about the rig is learned.
 - **Taken:** the upright between the inspection chamber and the exhaust chamber carries the
   airspeed display. The USB plug sticks out about 25 mm to the left of that upright, over
   the window frame.
+- **Taken:** the underside of the inspection chamber's front bottom rail carries the balance
+  electronics case: 90 mm along the rail, reaching 85 mm back under the chamber floor and
+  63 mm down. Its USB-C cable comes out of the left side.
 
 ## Parts on the rig
 
 | Part | Files | Status |
 |---|---|---|
 | Airspeed display: case (base + lid) on a holster on the 2020 upright | `parts/airspeed_case_*.scad`, `parts/airspeed_case/common.scad`, `assemblies/airspeed_case.scad`, `assemblies/airspeed_mount.scad` | printed-ok 2026-12-01 |
+| Balance electronics: Core2 + PaHub + 2x Weight-I2C, under the front bottom rail | `parts/balance_case_*.scad`, `parts/balance_case/common.scad`, `assemblies/balance_case.scad` | draft, not printed |
 
 ### Airspeed display
 
@@ -44,6 +48,30 @@ Update it when a part is finished or something about the rig is learned.
    board, the JST plug height. They printed fine with typical values. Measure them only if
    a fit goes wrong.
 
+### Balance electronics
+
+- **Contents:** M5Stack Core2 v1.1 on the front, screen tipped up 15°. Behind it, three
+  channels hanging from the top plate: PaHub v2.1 on the left, two Weight-I2C units in the
+  middle and right. Vitamins: `lib/vitamins/m5stack.scad`, `lib/vitamins/usb_c.scad`.
+- **On the rig:** the flat top bolts up into the rail's downward slot with 2 M5x10 into
+  M5 drop-in T-nuts, 72 mm apart. Two bolts stop it turning, so no key.
+- **Cables:** USB-C in through the left wall, always plugged in. Power button: poke through
+  the 6 mm hole above the USB plug. Core2 Port A to the PaHub input inside the case: a 20 cm
+  Grove cable. Load-cell wires come down from above onto the HT3.96 plugs, which stick out
+  of the back through notches in the cover.
+- **Assembly order and what holds each part:** header of `parts/balance_case/common.scad`.
+- **All PLA,** no heat source nearby.
+
+**Open items:**
+
+1. **Not measured:** Core2 side-port positions (scaled off the drawing, about ±0.5 mm),
+   PaHub output socket positions, Grove and HT3.96 plug sizes, USB-C overmold size. If the
+   USB plug or the power hole is off, measure the Core2 and fix `CORE2_LEFT` in
+   `lib/vitamins/m5stack.scad`.
+2. **Space under the chamber:** assumed clear for 85 mm back and 63 mm down below the rail.
+   Check before printing.
+3. **Rail bolts:** re-tighten about a week after fitting (PLA creeps).
+
 ## Lessons for the next part
 
 1. **Left and right:** in the mount assembly frame, +X is on the viewer's left. Render a
@@ -54,7 +82,9 @@ Update it when a part is finished or something about the rig is learned.
 3. **Light parts:** one bolt plus a key in the V-groove is enough for parts under about 50 g.
 4. **Clash checks:** sweep along the real insertion path (`sweep_x`, `sweep_down`), then
    break a gap on purpose (`-D MT_GAP=-0.2`) to prove the check catches it.
-5. **Reusable code:**
+5. **Tilted walls:** a wall leaning over a part that drops straight out is an undercut, even
+   at 15°. The clash sweep catches it; fix it with a vertical face on the moving part.
+6. **Reusable code:**
    - 2020 profile and T-nut: `lib/vitamins/profile_2020.scad`
    - Socket screw: `lib/vitamins/fasteners.scad`
    - Horizontal hole: `screw_hole_horiz()`

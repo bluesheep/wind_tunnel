@@ -22,6 +22,7 @@ include <../../lib/vitamins/waveshare_c6_lcd147.scad>
 include <../../lib/vitamins/sdp810.scad>
 include <../../lib/vitamins/profile_2020.scad>
 include <../../lib/vitamins/fasteners.scad>
+include <../../lib/vitamins/usb_c.scad>
 
 // ---- Layout choices -------------------------------------------------------
 // The case is sized with this material's fits, whichever part file includes this one
@@ -55,8 +56,8 @@ WINDOW_CHAMFER = 1.0;       // finger chamfer round the screen opening
 LID_SCREW  = "M3";
 LID_HEAD   = "csk";
 
-// USB-C cable plug overmold, typical. Measure your cable.
-USB_PLUG   = [12.5, 7.0];   // width (y), height (z)
+// USB-C cable plug overmold: lib/vitamins/usb_c.scad
+USB_PLUG   = USBC_PLUG;     // width (y), height (z)
 USB_SKIN   = 0.6;           // wall left between the overmold pocket and the receptacle
 
 // ---- Derived ----------------------------------------------------------------
@@ -242,7 +243,7 @@ module vitamins(holes = true) {
 
 // Space a part sweeps through while being lowered straight down into the base.
 module sweep_down(h = H_TOP + 5, step = 1) {
-    for (dz = [0 : step : h]) translate([0, 0, dz]) children();
+    sweep([0, 0, 1], h, step) children();
 }
 
 // Lid screw length: lid + full insert engagement, rounded up to a stock length.
@@ -291,7 +292,7 @@ SLOT_BOLT   = "M5";
 SLOT_REACH  = 5.0;         // bolt tip below the profile face
 SEAT_MIN    = 4.0;         // plastic under the bolt head
 HEAD_CLR    = 0.4;         // bolt head below the case seat
-USB_PLUG_L  = 25;          // cable overmold + strain relief, for the checks only
+USB_PLUG_L  = USBC_PLUG_L; // cable overmold + strain relief, for the checks only
 
 // ---- Derived ----
 MT_GAP  = gap("slide", MOUNT_MATERIAL);          // case to walls, and lid to lips
@@ -407,7 +408,7 @@ module case_unit() {
 
 // Space a part sweeps through while sliding along case X (dir = +1 or -1), case frame.
 module sweep_x(l, dir = 1, step = 1) {
-    for (dx = [0 : step : l]) translate([dir * dx, 0, 0]) children();
+    sweep([dir, 0, 0], l, step) children();
 }
 
 module slot_bolt() {

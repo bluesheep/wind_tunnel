@@ -60,3 +60,9 @@ module foot_relief(c = FOOT_CHAMFER, layer = LAYER_H, big = 1000) {
                     }
     }
 }
+
+// Copies of the children along direction v, from 0 to l in steps: the space a part sweeps
+// through on a straight insertion path. For clash checks only (assemblies, never printed).
+module sweep(v, l, step = 1) {
+    for (d = [0 : step : l]) translate(v * d) children();
+}
