@@ -139,6 +139,20 @@ module insert_hole(size, extra_depth = 1, lead_in = 0.5) {
     translate([0, 0, -lead_in]) cylinder(d1 = d, d2 = d + 2 * lead_in, h = lead_in + EPS);
 }
 
+// insert_hole() in a side face: the face is x = 0 and the hole runs along -X into the part.
+// Teardrop sections point up (+Z), so it prints without support; the flat at the top is
+// only 2r wide and the insert melts it round.
+module insert_hole_horiz(size, extra_depth = 1, lead_in = 0.5) {
+    assert(in_list(size, STOCK_INSERTS),
+           str(size, " heat-set inserts are not in stock (lib/fit.scad STOCK_INSERTS)"));
+    d = m_insert_d(size);
+    l = m_insert_l(size) + extra_depth;
+    rotate([0, -90, 0]) {
+        translate([0, 0, -EPS]) linear_extrude(l + EPS) rotate(-90) teardrop2d(d / 2);
+        translate([0, 0, -EPS]) cylinder(d1 = d + 2 * lead_in, d2 = d, h = lead_in + EPS);
+    }
+}
+
 // ---- Printed-to-printed fits ----------------------------------------------
 // Peg standing on z=0, with a chamfered top and elephant's-foot chamfer at the base.
 module peg(d, h, chamfer = 0.5) {

@@ -148,6 +148,7 @@ lib/
   printer.scad       machine + measured fits (single source of truth)
   fit.scad           holes, screws, nuts, inserts, pegs, dowels
   shapes.scad        rounded/chamfered boxes, 2D helpers, labels
+  iso13857.scad      guard openings vs distance to moving parts (BS EN ISO 13857 Table 4)
   vitamins/          models of bought parts (boards, sensors, connectors)
 parts/
   _template.scad     copy this to start a part
@@ -170,7 +171,7 @@ out/                 generated, git-ignored
 
 ## 6. Workflow for a new part
 
-1. Read `lib/` (all four files are short) and `docs/wind-tunnel.md`.
+1. Read `lib/` (all five files are short) and `docs/wind-tunnel.md`.
 2. `cp parts/_template.scad parts/<name>.scad`. Names: lowercase, underscores, noun first (`fan_mount_80mm`, `tube_clamp_25mm`).
 3. Fill the header: purpose, material and why, profile, orientation, supports, hardware, status.
 4. Put every dimension in the `/* [Parameters] */` block with units.

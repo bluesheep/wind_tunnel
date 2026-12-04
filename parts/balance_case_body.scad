@@ -13,7 +13,7 @@
 // INFILL:      4 walls, 20% gyroid
 // HARDWARE:    2x M5x10 socket cap + 2x M5 drop-in T-nut (rail), 4x M3 heat-set insert
 //              (cover screws: see balance_case_cover)
-// STATUS:      draft
+// STATUS:      printed-ok (2026-12-02, see docs/print-log.md)
 // SOURCE:      Original.
 
 MATERIAL = "PLA";   // [PLA, PETG]

@@ -9,7 +9,7 @@
 // SUPPORTS:    None
 // INFILL:      3 walls, 15% gyroid
 // HARDWARE:    4x M3x8 countersunk (into the body's M3 inserts)
-// STATUS:      draft
+// STATUS:      printed-ok (2026-12-02, see docs/print-log.md)
 // SOURCE:      Original.
 
 MATERIAL = "PLA";   // [PLA, PETG]
