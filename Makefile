@@ -4,6 +4,7 @@
 # make info                          size / volume / mass of everything in out/
 # make clash                         check every assembly for printed-vs-bought overlaps
 # make variant PART=<name> SET=<set> build a parameter set from <name>.json
+# make site                          build the web guide -> out/site (see site/README.md)
 # make clean
 
 OPENSCAD ?= openscad
@@ -21,7 +22,7 @@ STL_FLAGS  := $(SCAD_FLAGS) --export-format binstl
 PNG_FLAGS  := $(SCAD_FLAGS) --camera=0,0,0,60,0,30,0 --viewall --autocenter \
               --imgsize=1200,900 --colorscheme=Tomorrow
 
-.PHONY: all png info variant clash clean
+.PHONY: all png info variant clash site clean
 
 all: $(NAMES:%=out/%.stl)
 
@@ -55,6 +56,9 @@ variant: | out
 	@test -n "$(PART)" -a -n "$(SET)" || { echo "usage: make variant PART=<name> SET=<set>"; exit 1; }
 	@test -n "$(VSRC)" || { echo "no parts/$(PART).scad or calibration/$(PART).scad"; exit 1; }
 	$(OPENSCAD) $(STL_FLAGS) -p $(VSRC:.scad=.json) -P $(SET) -o out/$(PART)-$(SET).stl $(VSRC)
+
+site:
+	$(PYTHON) site/build.py
 
 clean:
 	rm -rf out

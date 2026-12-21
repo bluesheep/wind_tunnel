@@ -1,0 +1,582 @@
+[
+ {
+  "id": "chamber_riser",
+  "name": "Test section stand",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "test-section",
+  "qty": "2",
+  "status": "On the rig (seen in our photos)",
+  "blurb": "One under each end of the test section. It lifts the frame so the tunnel's centreline is 290 mm above the table.",
+  "hardware": "4 M5 bolts and T-nuts each",
+  "camera": [
+   60,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "corner_bracket",
+  "name": "Panel corner bracket",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "test-section",
+  "qty": "Not recorded",
+  "status": "Not confirmed as fitted",
+  "blurb": "Has an M3 hole 19.8 mm in from both edges, which matches a panel corner, and a 5 mm hole for the rail. It probably holds the MDF floor and back.",
+  "hardware": "1 M3 bolt, 1 M5 bolt and T-nut each (our guess)"
+ },
+ {
+  "id": "panel_clip",
+  "name": "Clear panel clip",
+  "kind": "repo",
+  "group": "tunnel",
+  "page": "test-section",
+  "qty": "12 (4 per panel: test section 8, inlet box 4)",
+  "blurb": "Bolts to a corner of the clear panel. The panel then clicks into the frame and pulls out again when you want to change the model.",
+  "orient": "Outside face down",
+  "hardware": "1 M3 × 8 button head, 1 M3 insert each",
+  "camera": [
+   50,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "inlet_corner",
+  "name": "Contraction, inlet corner",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "contraction",
+  "qty": "4",
+  "status": "On the rig",
+  "blurb": "The big rounded corners at the wide end.",
+  "hardware": "M5 bolts and nuts, see the bolt table",
+  "camera": [
+   60,
+   0,
+   -35
+  ]
+ },
+ {
+  "id": "inlet_middle",
+  "name": "Contraction, inlet middle",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "contraction",
+  "qty": "4",
+  "status": "On the rig",
+  "blurb": "Fills the gap between two inlet corners, one on each side.",
+  "hardware": "M5 bolts and nuts, see the bolt table",
+  "camera": [
+   60,
+   0,
+   -35
+  ]
+ },
+ {
+  "id": "middle_corner",
+  "name": "Contraction, middle corner",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "contraction",
+  "qty": "4",
+  "status": "On the rig",
+  "blurb": "The second ring. Four of these make the whole ring, with a seam in the middle of each side.",
+  "hardware": "M5 bolts and nuts, see the bolt table",
+  "camera": [
+   60,
+   0,
+   -35
+  ]
+ },
+ {
+  "id": "contraction_collar",
+  "name": "Contraction, collar",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "contraction",
+  "qty": "1",
+  "status": "On the rig",
+  "blurb": "The narrow end, in one piece. It brings the tunnel down to 200 × 200 mm and bolts to the test section. It is 250 mm square, so check that your printer can take it.",
+  "hardware": "20 M5 bolts: 16 into T-nuts, 4 into the ends of the long rails",
+  "camera": [
+   65,
+   0,
+   -40
+  ]
+ },
+ {
+  "id": "chamber_foot",
+  "name": "Inlet box foot",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "inlet",
+  "qty": "4",
+  "status": "On the rig",
+  "blurb": "A 20 mm foot under each corner of the inlet box, so it stands level with the rest of the tunnel.",
+  "camera": [
+   60,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "clamp_corner",
+  "name": "Mesh cartridge, corner",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "inlet",
+  "qty": "8 (two rings of 4)",
+  "status": "On the rig",
+  "blurb": "Corner of the ring that holds the mesh. The recessed screw holes face outwards, away from the mesh.",
+  "camera": [
+   40,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "clamp_straight",
+  "name": "Mesh cartridge, straight",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "inlet",
+  "qty": "16 (two rings of 8)",
+  "status": "On the rig",
+  "blurb": "Two of these fit between each pair of corners.",
+  "camera": [
+   40,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "ramp_back_right",
+  "name": "Mesh ramp, rear right",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "inlet",
+  "qty": "4 (one per side)",
+  "status": "On the rig",
+  "blurb": "Goes behind the mesh, so the air leaves the cartridge without a step. The slanted end goes into the corner.",
+  "camera": [
+   50,
+   0,
+   25
+  ]
+ },
+ {
+  "id": "ramp_back_left",
+  "name": "Mesh ramp, rear left",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "inlet",
+  "qty": "4 (one per side)",
+  "status": "On the rig",
+  "blurb": "Mirror image of the rear right ramp. The two square ends meet in the middle of each side.",
+  "camera": [
+   50,
+   0,
+   25
+  ]
+ },
+ {
+  "id": "ramp_front_left",
+  "name": "Mesh ramp, front left",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "inlet",
+  "qty": "4 (one per side)",
+  "status": "On the rig",
+  "blurb": "Goes in front of the mesh, so the air rides up over the edge of the cartridge.",
+  "camera": [
+   58,
+   0,
+   200
+  ]
+ },
+ {
+  "id": "ramp_front_right",
+  "name": "Mesh ramp, front right",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "inlet",
+  "qty": "4 (one per side)",
+  "status": "On the rig",
+  "blurb": "Mirror image of the front left ramp.",
+  "camera": [
+   58,
+   0,
+   200
+  ]
+ },
+ {
+  "id": "safety_grille",
+  "name": "Safety grille",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "exhaust-fan",
+  "qty": "1",
+  "status": "On the rig (seen in our photos)",
+  "blurb": "A mesh at the downstream end of the test section. It stops a loose model, or a hand, from reaching the fan.",
+  "hardware": "Shares the exhaust chamber's 16 bolts",
+  "camera": [
+   75,
+   0,
+   25
+  ]
+ },
+ {
+  "id": "exhaust_chamber",
+  "name": "Exhaust chamber",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "exhaust-fan",
+  "qty": "1",
+  "status": "On the rig (seen in our photos)",
+  "blurb": "Turns the 200 mm square into the fan's round inlet. The round end slides over the fan and a hose clip holds it. A small post inside has a hole for the Pitot tube.",
+  "material": "PETG",
+  "settings": "0.20 mm Standard, 2 walls, 15%",
+  "supports": "None",
+  "hardware": "16 M5 bolts: 12 into T-nuts, 4 into the ends of the long rails. 1 hose clip",
+  "camera": [
+   70,
+   0,
+   35
+  ]
+ },
+ {
+  "id": "fan_stand",
+  "name": "Fan stand",
+  "kind": "original",
+  "group": "tunnel",
+  "page": "exhaust-fan",
+  "qty": "1",
+  "status": "On the rig (seen in our photos)",
+  "blurb": "Holds the fan so its centre lines up with the test section.",
+  "hardware": "4 bolts through the fan's foot (size not recorded)",
+  "camera": [
+   70,
+   0,
+   -65
+  ]
+ },
+ {
+  "id": "fan_grille_half",
+  "name": "Fan guard, half",
+  "kind": "repo",
+  "group": "tunnel",
+  "page": "exhaust-fan",
+  "qty": "2",
+  "blurb": "Two identical halves cover the open end of the fan. One large hose clip holds both on.",
+  "orient": "Mesh face down, already turned 45° so it fits the bed",
+  "hardware": "1 hose clip that closes to 255 mm, for the pair",
+  "camera": [
+   45,
+   0,
+   20
+  ]
+ },
+ {
+  "id": "airspeed_case_base",
+  "name": "Airspeed display, base",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "airspeed",
+  "qty": "1",
+  "blurb": "Holds the circuit board and the pressure sensor. The sensor's two ports stick out through slots in the end wall.",
+  "orient": "Floor down",
+  "hardware": "2 M3 inserts",
+  "camera": [
+   55,
+   0,
+   35
+  ]
+ },
+ {
+  "id": "airspeed_case_lid",
+  "name": "Airspeed display, lid",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "airspeed",
+  "qty": "1",
+  "blurb": "Two fingers on the lid fill the port slots and hold the sensor down.",
+  "orient": "Outside face down",
+  "hardware": "2 M3 × 8 countersunk",
+  "camera": [
+   50,
+   0,
+   35
+  ]
+ },
+ {
+  "id": "airspeed_case_mount",
+  "name": "Airspeed display, holster",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "airspeed",
+  "qty": "1",
+  "blurb": "Bolts to the upright and tips the screen up 15°. The case slides in from the right.",
+  "orient": "Standing on the end that has the stop",
+  "hardware": "1 M5 × 10 cap head, 1 M5 T-nut",
+  "camera": [
+   65,
+   0,
+   130
+  ]
+ },
+ {
+  "id": "balance_case_body",
+  "name": "Balance case, body",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "balance",
+  "qty": "1",
+  "blurb": "Hangs under the test section's front rail. The controller sits at the front, with three small boards in channels behind it.",
+  "orient": "Top face down (upside down)",
+  "hardware": "2 M5 × 10 cap head, 2 M5 T-nuts, 4 M3 inserts",
+  "camera": [
+   55,
+   0,
+   150
+  ]
+ },
+ {
+  "id": "balance_case_cover",
+  "name": "Balance case, cover",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "balance",
+  "qty": "1",
+  "blurb": "Closes the bottom and the back, and holds everything in.",
+  "orient": "Floor down, back plate standing up",
+  "hardware": "4 M3 × 8 countersunk",
+  "camera": [
+   60,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "balance_case_plunger",
+  "name": "Balance case, power button",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "balance",
+  "qty": "1",
+  "blurb": "A push rod that reaches the controller's power button from outside the case.",
+  "orient": "Flange down",
+  "camera": [
+   65,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "pitot_holder",
+  "name": "Pitot tube holder",
+  "kind": "original",
+  "group": "instruments",
+  "page": "airspeed",
+  "qty": "0",
+  "status": "Not needed for this tunnel",
+  "blurb": "The Pitot tube's post on its own. The exhaust chamber already has the same post built in, so you don't need to print this.",
+  "camera": [
+   65,
+   0,
+   35
+  ]
+ },
+ {
+  "id": "rake_base",
+  "name": "Smoke rake, base",
+  "kind": "original",
+  "group": "instruments",
+  "page": "smoke",
+  "qty": "1",
+  "status": "Not confirmed as fitted",
+  "blurb": "A 48 mm disc that sticks to the floor of the inlet box. The rake's foot is glued into its wing-shaped pocket.",
+  "camera": [
+   45,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "rake_plug",
+  "name": "Smoke rake, blanking plug",
+  "kind": "original",
+  "group": "instruments",
+  "page": "smoke",
+  "qty": "1",
+  "status": "Not confirmed as fitted",
+  "blurb": "Fills the base's pocket when the rake is out.",
+  "camera": [
+   50,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "smoke_rake_foot",
+  "name": "Smoke rake, foot",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "smoke",
+  "qty": "1",
+  "blurb": "Glued into the base. The hose pushes onto its tail, under the floor.",
+  "orient": "Tail up",
+  "hardware": "1 cable tie",
+  "camera": [
+   65,
+   0,
+   50
+  ]
+ },
+ {
+  "id": "smoke_rake_mid",
+  "name": "Smoke rake, middle section",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "smoke",
+  "qty": "Up to 2",
+  "blurb": "Each one lifts the smoke by 62.5 mm in the inlet, which is about 25 mm in the test section.",
+  "orient": "Socket end down, with a brim",
+  "camera": [
+   70,
+   0,
+   50
+  ]
+ },
+ {
+  "id": "smoke_rake_head",
+  "name": "Smoke rake, head",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "smoke",
+  "qty": "1",
+  "blurb": "Turns the smoke to face downstream and holds the nozzle.",
+  "orient": "Socket end down, with a brim",
+  "camera": [
+   70,
+   0,
+   50
+  ]
+ },
+ {
+  "id": "smoke_rake_nozzle",
+  "name": "Smoke rake, nozzle",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "smoke",
+  "qty": "1 of 3 sizes",
+  "blurb": "Comes with a 4, 6 or 8 mm bore. Start with 4 mm at fan speed 1.",
+  "orient": "Standing on its socket end. Print 3 or 4 at once, 40 mm apart, with an 8 to 10 mm brim",
+  "sets": [
+   "4mm",
+   "6mm",
+   "8mm"
+  ],
+  "camera": [
+   70,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "light_mount_base",
+  "name": "Light bracket, base",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "light",
+  "qty": "1",
+  "blurb": "Bolts to the back top rail. An arc of holes sets the angle from 30° to 90° in 10° steps.",
+  "orient": "Foot down",
+  "hardware": "2 M5 × 10 cap head, 2 M5 T-nuts",
+  "camera": [
+   60,
+   0,
+   35
+  ]
+ },
+ {
+  "id": "light_mount_carrier",
+  "name": "Light bracket, carrier",
+  "kind": "repo",
+  "group": "instruments",
+  "page": "light",
+  "qty": "1",
+  "blurb": "The light stands on this. It swings between the base's two cheeks.",
+  "orient": "On its back",
+  "hardware": "4 M3 inserts, 4 M3 × 10 cap head, 1 camera screw (1/4\"-20 with a D-ring)",
+  "camera": [
+   55,
+   0,
+   35
+  ]
+ },
+ {
+  "id": "fit_test",
+  "name": "Fit test",
+  "kind": "repo",
+  "group": "prep",
+  "page": "start",
+  "qty": "1 per material",
+  "blurb": "Shows how tight or loose your printer makes a joint, so you can set the gaps before you print anything big.",
+  "orient": "Flat, as it comes",
+  "status": "Printed in PLA. PETG not done yet",
+  "camera": [
+   50,
+   0,
+   20
+  ]
+ },
+ {
+  "id": "splice_box_base",
+  "name": "Splice box, base",
+  "kind": "repo",
+  "group": "other",
+  "page": "",
+  "qty": "1",
+  "blurb": "The tray. The cables lie in slots at each end.",
+  "orient": "Floor down",
+  "hardware": "2 M3 × 10 countersunk",
+  "camera": [
+   55,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "splice_box_lid",
+  "name": "Splice box, lid",
+  "kind": "repo",
+  "group": "other",
+  "page": "",
+  "qty": "1",
+  "blurb": "A skirt hangs down outside the base, so rain drips off below the joint.",
+  "orient": "Upside down",
+  "hardware": "2 M3 inserts",
+  "camera": [
+   55,
+   0,
+   30
+  ]
+ },
+ {
+  "id": "splice_box_grommet",
+  "name": "Splice box, grommet",
+  "kind": "repo",
+  "group": "other",
+  "page": "",
+  "qty": "2",
+  "blurb": "Squeezes round the flat cable to keep water out. This one has to be flexible.",
+  "orient": "Floor down",
+  "camera": [
+   60,
+   0,
+   30
+  ]
+ }
+]

@@ -1,0 +1,50 @@
+title: First run
+lead: Check the tunnel empty, then with a model. An empty tunnel that reads steady is worth more than any single result.
+---
+<h2>Before every run</h2>
+<ol class="steps">
+<li>Grille, guard and both clear panels are on.</li>
+<li>Nothing loose is inside, and the inlet is clear for at least half a metre in front.</li>
+<li>With the fan off, set the airspeed and the balance to zero.</li>
+<li>Tug the model gently. It should move the readings and nothing else.</li>
+</ol>
+
+<h2>Test the empty tunnel</h2>
+<ol class="steps">
+<li>Run speeds 1, 2 and 3 for a minute each. Write down the airspeed once it settles.</li>
+<li>Repeat it. If the two sets differ by more than about 5%, look for a leak or a loose Pitot tube.</li>
+<li>Tape a short thread to a thin wire. Hold it in the middle, then near each wall. It should point straight downstream and barely flutter.</li>
+<li>Run a smoke streak through at speed 1. It should stay one clean line.</li>
+</ol>
+{{gap:D19}}
+
+<h2>Measure a model</h2>
+<ol class="steps">
+<li>Measure the drag of the strut on its own at each speed. You'll take this away from every result.</li>
+<li>Fit the model, with its wheels just clear of the floor.</li>
+<li>Fan off: set everything to zero.</li>
+<li>Bring the fan up and wait 20 seconds for the numbers to settle.</li>
+<li>Write down airspeed, drag, lift, room temperature and what you changed.</li>
+<li>Fan off: check the balance goes back to zero. If it doesn't, throw that run away.</li>
+<li>Do each setup three times, and use the average.</li>
+</ol>
+<p>Change <strong>one thing</strong> between runs.</p>
+
+<h2>Turn drag into a number you can compare</h2>
+<p>Drag goes up with speed, so grams from two different speeds can't be compared. The drag coefficient can:</p>
+<p><code>Cd = 2 × drag ÷ (air density × speed² × frontal area)</code></p>
+<p>Use newtons, m/s and m². Air density is about 1.2 kg/m³ in a normal room. For example, 0.10 N at 10 m/s with a frontal area of 0.002 m² gives a Cd of 0.83.</p>
+<p>Keep models small. A common rule of thumb is a frontal area under 5% of the tunnel, which is 2,000 mm² here. Bigger models squeeze the air against the walls and read too high.</p>
+
+<h2>If something looks wrong</h2>
+<div class="scroll"><table>
+<thead><tr><th>What you see</th><th>Try this first</th></tr></thead>
+<tbody>
+<tr><td>Airspeed is zero or negative</td><td>Swap the two tubes on the sensor</td></tr>
+<tr><td>Airspeed is much lower than 10 m/s at speed 3</td><td>Look for leaks at the joints, a blocked inlet, or dirty mesh</td></tr>
+<tr><td>Airspeed jumps about</td><td>Check the Pitot tube is firm and points straight upstream</td></tr>
+<tr><td>Drag creeps up while nothing changes</td><td>Check the strut isn't touching the floor, then set zero again</td></tr>
+<tr><td>Lift and drag seem swapped</td><td>Swap the two cables on the PaHub</td></tr>
+<tr><td>Lift is positive when you expect downforce</td><td>Press down on the model. Lift must go negative. If it goes up, change <code>LIFT_SIGN</code> in the program</td></tr>
+<tr><td>Smoke breaks up before the model</td><td>Use speed 1, then adjust the pump</td></tr>
+</tbody></table></div>

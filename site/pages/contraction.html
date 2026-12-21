@@ -1,0 +1,45 @@
+title: Contraction
+lead: A printed funnel that takes the air from 500 mm square down to 200 mm square in 420 mm.
+---
+{{fig:rig-contraction|The whole tunnel with the contraction in gold||stagepic}}
+<p>The same air has to fit through a hole 6.25 times smaller, so it speeds up 6.25 times. Speeding up also evens it out, which is what the model needs. The curve starts and ends flat so the air doesn't break away from the walls.</p>
+
+{{fig:contraction-apart|The contraction pulled apart into its thirteen pieces|Pulled apart. Gold: 4 inlet corners. Blue: 4 inlet middles. White: 4 middle corners. Grey: the collar.}}
+
+<h2>Print the pieces</h2>
+<p>There are 13 pieces, and they need up to 2.8 kg of filament. The walls are 3 mm thick. With 4 walls they print almost solid.</p>
+<p>Our slicer has a saved profile called "Tunnel Print Profile": 0.28 mm layers, 4 walls, 25% infill, a 3 mm brim and supports on. We think it was used for these.</p>
+{{gap:D9}}
+{{part:inlet_corner}}
+{{part:inlet_middle}}
+{{part:middle_corner}}
+{{part:contraction_collar}}
+
+<h2>Bolts</h2>
+<p>Every hole is 5 mm, for M5. Every flange is 2 mm thick, so a joint between two pieces is 4 mm.</p>
+<div class="scroll"><table>
+<thead><tr><th>Joint</th><th class="n">Bolts</th><th>Goes into</th></tr></thead>
+<tbody>
+<tr><td>Inlet corner to inlet middle (8 seams, 3 each)</td><td class="n">24</td><td>Nuts</td></tr>
+<tr><td>Middle corner to middle corner (4 seams, 3 each)</td><td class="n">12</td><td>Nuts</td></tr>
+<tr><td>Inlet ring to middle ring</td><td class="n">12</td><td>Nuts</td></tr>
+<tr><td>Middle ring to collar</td><td class="n">12</td><td>Nuts</td></tr>
+<tr><td>Collar to test section, along the sides</td><td class="n">16</td><td>T-nuts in the frame</td></tr>
+<tr><td>Collar to test section, at the corners</td><td class="n">4</td><td>The ends of the long rails. See <a href="#D12">D12</a></td></tr>
+<tr><td>Inlet ring to inlet box</td><td class="n">28</td><td>See <a href="inlet.html#D13">D13</a></td></tr>
+</tbody></table></div>
+<p>A bolt into a T-nut must reach 4.8 to 5.7 mm past the face of the profile. Any longer and it hits the bottom of the slot before it's tight.</p>
+{{gap:D12}}
+
+<h2>Put it together</h2>
+<ol class="steps">
+<li>Lay the four inlet corners and four inlet middles on a flat table in a ring, wide end down. Put in all 24 seam bolts, finger tight.</li>
+<li>Build the ring of four middle corners the same way.</li>
+<li>Stand the middle ring on the inlet ring and put in the 12 bolts between them.</li>
+<li>Add the collar on top with its 12 bolts.</li>
+<li>Tighten everything a little at a time, working from side to side.</li>
+<li>Run a finger along the inside, in the direction of the air. File or fill any step you can feel.</li>
+<li>Drop 16 T-nuts into the upstream end of the test section, four to a side, 44 mm apart.</li>
+<li>Offer the collar up to the frame. Bolt the four corners first, then the sides. The inside should run straight into the test section with no step.</li>
+</ol>
+<p>Hold the wide end up until the inlet box is in place. The whole funnel hangs off the collar until then.</p>

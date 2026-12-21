@@ -1,0 +1,84 @@
+title: Force balance
+lead: The model stands on a strut through the floor. Two load cells underneath measure drag and lift.
+---
+{{fig:rig-balance|The whole tunnel with the balance electronics case in gold||stagepic}}
+
+<h2>The strut and load cells</h2>
+{{gap:D2}}
+<p>Until we have that, these are the rules any design has to follow:</p>
+<ul>
+<li>The strut goes through the floor without touching it. If it rubs, the floor carries part of the load and the reading is wrong.</li>
+<li>One cell bends along the wind (drag) and the other bends up and down (lift).</li>
+<li>Each cell is fixed at one end only, so it can bend.</li>
+<li>Nothing hangs off the cells except the strut. Leave the wires slack.</li>
+</ul>
+
+<h2>Wire it up</h2>
+<p>Everything except the load cells just plugs together.</p>
+<figure class="drawing">
+<svg viewBox="0 0 700 250" role="img" aria-label="The Core2 port A connects to the PaHub input. PaHub channel 0 goes to the drag Weight unit and load cell. Channel 1 goes to the lift Weight unit and load cell.">
+<g fill="#edf2f6" stroke="#0b2b43" stroke-width="2"><rect x="10" y="85" width="120" height="80"/><rect x="215" y="85" width="120" height="80"/><rect x="420" y="25" width="120" height="70"/><rect x="420" y="155" width="120" height="70"/><rect x="600" y="35" width="90" height="50"/><rect x="600" y="165" width="90" height="50"/></g>
+<g stroke="#135d8c" stroke-width="4" fill="none"><path d="M130 125h85M335 105h40V60h45M335 145h40v45h45M540 60h60M540 190h60"/></g>
+<text class="big" x="22" y="118">Core2</text><text x="22" y="142">Port A (red)</text>
+<text class="big" x="227" y="118">PaHub</text><text x="227" y="142">address 0x70</text>
+<text class="big" x="432" y="55">Weight-I2C</text><text x="432" y="78">0x26</text>
+<text class="big" x="432" y="185">Weight-I2C</text><text x="432" y="208">0x26</text>
+<text class="big" x="612" y="66">Drag</text><text class="big" x="612" y="196">Lift</text>
+<text class="dim" x="342" y="50">channel 0</text><text class="dim" x="342" y="212">channel 1</text>
+</svg>
+<figcaption>Both Weight units use the same address, so each needs its own channel on the PaHub.</figcaption>
+</figure>
+{{gap:D17}}
+
+<h2>Load the program</h2>
+<ol class="steps">
+<li>Follow M5Stack's guide to put <a href="https://docs.m5stack.com/en/uiflow2/uiflow_web">UIFlow2 on the Core2</a> with their M5Burner app.</li>
+<li>Download and unzip <a href="download/balance-firmware.zip">our two programs</a>, <code>calibrate.py</code> and <code>lift_drag.py</code>.</li>
+<li>Run <code>calibrate.py</code> from the UIFlow2 web page. Two large numbers should appear and change when you press on each cell.</li>
+<li>Press the drag cell. If the lift number changes instead, swap the two cables on the PaHub.</li>
+</ol>
+
+<h2>Calibrate</h2>
+<p>Do this with the cells in their final positions. Our numbers won't work on your cells.</p>
+<ol class="steps">
+<li>With nothing on the strut, wait for the numbers to settle. Write both down.</li>
+<li>Weigh your calibration weight on kitchen scales.</li>
+<li>Pull the strut downstream with exactly that weight, using a thread over a pulley. Write down the new drag number.</li>
+<li>Take it off. Stand the same weight on the strut and write down the new lift number. This pushes down, so its weight goes in as a negative number.</li>
+<li>Put all six numbers in the calibration block near the top of <code>lift_drag.py</code>. Set <code>DRAG_SIGN</code> and <code>LIFT_SIGN</code> to 1.</li>
+<li>Save that file on the Core2 as <code>/flash/main.py</code>. In M5Burner's settings, set the boot option to run <code>main.py</code>.</li>
+<li>Load the strut with a second, different weight. The screen should show it within a few grams.</li>
+</ol>
+<p>Divide each change by the weight to get counts per gram. Two of the same cells should come out nearly equal. If they don't, do it again.</p>
+{{gap:D18}}
+
+<h2>Build the case</h2>
+{{fig:balance-apart|The balance case seen from behind with its cover dropped, showing three boards in channels|From behind, with the cover dropped. Three boards slide into channels under the top plate.}}
+<ol class="steps">
+<li>Press four M3 inserts into the body.</li>
+<li>Drop two M5 T-nuts into the slot under the front bottom rail, 72 mm apart.</li>
+<li>Hold the empty body up to the rail. Fit two M5 × 10 bolts from below with a 4 mm hex key.</li>
+<li>From inside, push the power button rod out through the left wall until its flange stops it.</li>
+<li>Plug a Grove cable into the Core2's red Port A. Slide the Core2 up into the front pocket, screen out.</li>
+<li>Plug the USB-C cable in through the left wall.</li>
+<li>Connect the Core2's cable to the PaHub's input, and a Grove cable to each Weight unit. Slide all three in from the back: PaHub on the left, Weight units in the middle and on the right.</li>
+<li>Plug the Weight units into the PaHub, then plug in the load cells.</li>
+<li>Lift the cover on from below, so its notches pass round the load-cell plugs. Fit four M3 × 8 countersunk screws.</li>
+<li>Tighten the two rail bolts again after a week. You'll have to take the cover and Core2 out to reach them.</li>
+</ol>
+<div class="pair">
+{{fig:balance-front|The case from the front, under the rail, with the Core2's screen showing|From the front.}}
+{{fig:balance-inside|The case cut in half from front to back|Cut in half. The front leans back 15° so you can read the screen from above.}}
+</div>
+{{gap:D20}}
+{{part:balance_case_body}}
+{{part:balance_case_cover}}
+{{part:balance_case_plunger}}
+
+<h2>Read it</h2>
+<ul>
+<li><strong>Left button:</strong> set both to zero. Do this with the fan off and nothing touching the model.</li>
+<li><strong>Middle button:</strong> switch between grams and newtons.</li>
+<li><strong>Right button:</strong> clear the highest readings.</li>
+</ul>
+<p>Downforce shows as <strong>negative</strong> lift. That's correct: the model is being pushed down.</p>

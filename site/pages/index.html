@@ -1,0 +1,64 @@
+title: Build a wind tunnel
+lead: Plans, print files and steps for a 1.6 m wind tunnel with a 200 mm test section, an airspeed display, a force balance and smoke.
+---
+<header class="hero">
+<h1>Build a wind tunnel</h1>
+<p class="lead">1.6 m long, mostly 3D printed, and quick enough to push 10 m/s of smooth air over a model car.</p>
+
+<figure class="scene" data-profile="{{profile}}">
+{{tunnel}}
+<canvas aria-hidden="true"></canvas>
+</figure>
+</header>
+
+<div class="floor">
+<div class="controls">
+<fieldset><legend>Fan speed</legend>
+<label><input type="radio" name="fan" value="0"><span>Off</span></label>
+<label><input type="radio" name="fan" value="1"><span>1</span></label>
+<label><input type="radio" name="fan" value="2"><span>2</span></label>
+<label><input type="radio" name="fan" value="3" checked><span>3</span></label>
+</fieldset>
+<output aria-live="polite">Test section: about 10 m/s. Inlet: about 1.6 m/s.</output>
+</div>
+<ul class="key">
+<li><b>1</b>Flow straightener</li><li><b>2</b>Mesh screen</li><li><b>3</b>Contraction</li><li><b>4</b>Test section</li><li><b>5</b>Exhaust chamber</li><li><b>6</b>Fan</li>
+</ul>
+<p class="scene-note">Drawn to scale. The streaks run 25 times slower than real life and speed up as the tunnel narrows. They show how fast the air goes, not how it bends round a model.</p>
+</div>
+<!-- menu -->
+
+<section class="what">
+<div>
+<h2>What it does</h2>
+<p>A fan at the far end pulls air through the tunnel. A stack of small tubes and a mesh take out the swirls. Then the tunnel squeezes from 500 mm square down to 200 mm square, so the air speeds up 6.25 times and evens out just before it meets the model.</p>
+<p>A small screen shows the airspeed. A force balance under the floor measures drag and lift. Smoke shows you where the air goes.</p>
+<p><a class="start" href="start.html">Start the build</a> <a href="parts.html">See all {{partcount}} printed parts</a></p>
+</div>
+{{fig:rig-whole|The finished tunnel on a table, from the front: inlet box, white contraction, inspection chamber lit from above, and the black fan with two yellow rings|The real one on 29 August 2026, before the displays were added.}}
+</section>
+
+<section>
+<h2>Build it in this order</h2>
+<p>The test section comes first because everything else bolts onto it.</p>
+<h3>The tunnel</h3>
+<ol class="stages">
+<li>{{fig:rig-frame|The tunnel with the test section frame and stands in gold||pic}}<div><h4><a href="test-section.html">Test section</a></h4><p>An aluminium frame with a black floor and back, on two printed stands. Two clear panels click in and out so you can reach the model.</p></div></li>
+<li>{{fig:rig-contraction|The tunnel with the contraction in gold||pic}}<div><h4><a href="contraction.html">Contraction</a></h4><p>Thirteen curved pieces bolted into one smooth funnel. This is the longest print of the project.</p></div></li>
+<li>{{fig:rig-inlet|The tunnel with the inlet box in gold||pic}}<div><h4><a href="inlet.html">Inlet box</a></h4><p>A 500 mm box that holds the flow straightener, the mesh and the smoke outlet.</p></div></li>
+<li>{{fig:rig-fan|The tunnel with the fan, its stand and guard in gold||pic}}<div><h4><a href="exhaust-fan.html">Exhaust and fan</a></h4><p>A printed adapter from square to round, a 250 mm duct fan, and guards on both sides of the blades.</p></div></li>
+</ol>
+<h3>The instruments</h3>
+<ol class="stages">
+<li>{{fig:rig-airspeed|The tunnel with the airspeed display in gold||pic}}<div><h4><a href="airspeed.html">Airspeed display</a></h4><p>A Pitot tube, a pressure sensor and a small screen you can read from across the room.</p></div></li>
+<li>{{fig:rig-balance|The tunnel with the force balance case in gold||pic}}<div><h4><a href="balance.html">Force balance</a></h4><p>Two load cells and a controller that show drag and lift in grams or newtons.</p></div></li>
+<li>{{fig:rig-smoke|The tunnel cut open to show the smoke rake in the inlet box||pic}}<div><h4><a href="smoke.html">Smoke</a></h4><p>One thin streak of smoke, let out in the slow air so it reaches the model in a clean line.</p></div></li>
+<li>{{fig:rig-light|The tunnel with the light and its bracket in gold||pic}}<div><h4><a href="light.html">Light and camera</a></h4><p>A tilting bracket for an LED panel, and settings that make smoke show up in photos.</p></div></li>
+</ol>
+</section>
+
+<section>
+<h2>What's still missing</h2>
+<p>We are still writing this up. {{gapcount}} details are missing, and each one is marked in red on the page where it matters. The biggest is how the model's strut connects to the load cells.</p>
+<p><a href="details.html">See the list of missing details</a></p>
+</section>

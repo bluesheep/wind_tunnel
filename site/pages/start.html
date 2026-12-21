@@ -1,0 +1,54 @@
+title: Before you start
+lead: Check your printer is big enough, read the safety notes, and print one small test piece.
+---
+{{fig:rig-all|The finished wind tunnel: inlet box, white contraction, test section, exhaust chamber and black fan|The finished tunnel. The clear panels are left out so you can see in. Blue parts are the instruments and guards.}}
+
+<h2>What you need to be able to do</h2>
+<ul>
+<li>3D print in PLA and PETG on a bed of at least 256 × 256 mm. The exhaust chamber is 253 mm across.</li>
+<li>Cut aluminium profile and sheet, or order it cut to size.</li>
+<li>Solder a small circuit board.</li>
+<li>Press brass inserts into plastic with a soldering iron.</li>
+</ul>
+<p>You don't need to write any code. The programs are ready to copy across.</p>
+
+<div class="warn">
+<h3>Safety</h3>
+<ul>
+<li><strong>Fan:</strong> it can take a finger. Unplug it before you reach past the grille or the guard, every time.</li>
+<li><strong>Mains:</strong> the fan runs on 230 V. Have the wiring and the speed switch done or checked by someone qualified.</li>
+<li><strong>Loose things:</strong> nothing loose goes in the test section. Tug the model before each run.</li>
+<li><strong>Smoke:</strong> send the exhaust outdoors, use short bursts, and use plain PG/VG liquid only.</li>
+<li><strong>Children:</strong> an adult runs the fan. The fan guard is sized for people aged 14 and over.</li>
+</ul>
+</div>
+
+<h2>Plastics</h2>
+<div class="scroll"><table>
+<thead><tr><th>Material</th><th>Use it for</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>PLA</td><td>Instrument cases, smoke rake</td><td>Stiff and accurate. Goes soft at about 55 °C.</td></tr>
+<tr><td>PETG</td><td>Fan guard, exhaust chamber, light bracket, panel clips</td><td>Tougher, bends before it breaks, and copes with warm air. The fan is rated for air up to 50 °C.</td></tr>
+</tbody></table></div>
+<p>PETG can bond to a smooth print bed and tear it. Use a textured plate, or a layer of glue stick.</p>
+
+<h2>Print the fit test first</h2>
+<p>Every printer makes holes and gaps a slightly different size. This small plate tells you how yours behaves.</p>
+{{part:fit_test}}
+<ol class="steps">
+<li>Print the plate and peg in the plastic you'll use.</li>
+<li>Push the peg into the back row of holes. The number by each hole is the gap on each side, in hundredths of a millimetre.</li>
+<li>Write down the first hole that needs a firm press, the first that pushes in by hand, the first that slides, and the first that drops in.</li>
+<li>Measure the three plain holes. They are drawn as 3, 5 and 8 mm.</li>
+<li>Try a real M3 insert, countersunk screw and nut in the front right corner.</li>
+</ol>
+<p>If your numbers match ours, use the STL files as they are. On our printer, PLA gives: press 0, hand push 0.05, slide 0.10, drop in 0.15 mm. Holes come out 0.06 mm small.</p>
+
+<h2>If your printer is different</h2>
+<p>The instrument parts are drawn in <a href="https://openscad.org/downloads.html">OpenSCAD</a>, so you can rebuild them for your own printer.</p>
+<ol class="steps">
+<li>Download the <a href="download/openscad-source.zip">drawing files</a> and unzip them.</li>
+<li>Put your numbers in <code>lib/printer.scad</code>. Nothing else needs changing.</li>
+<li>In that folder, run <code>make</code>. The new STL files appear in <code>out</code>.</li>
+</ol>
+<p>We used an OpenSCAD development snapshot from October 2026. The 2021 release is too old for these files.</p>

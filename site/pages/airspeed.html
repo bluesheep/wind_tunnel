@@ -1,0 +1,97 @@
+title: Airspeed display
+lead: A small screen on the frame that shows the speed of the air in m/s, km/h or mph.
+---
+{{fig:rig-airspeed|The whole tunnel with the airspeed display in gold||stagepic}}
+
+<h2>How it works</h2>
+<p>A Pitot tube faces the wind. The hole at its tip feels the air ramming into it, and the holes along its side don't. The sensor measures the difference between the two, and the display turns that into speed:</p>
+<p><code>speed = √(2 × pressure difference ÷ air density)</code></p>
+<p>At 10 m/s the difference is only about 60 Pa, so even a small leak matters. The display can read up to about 28 m/s.</p>
+
+<h2>Solder the board</h2>
+<div class="pair">
+{{fig:perf-board|A green perf board with numbered rows beside the back of the ESP32-C6 display board|The perf board next to the back of the display board. Rows are numbered 1 to 24.}}
+{{fig:airspeed-inside|The case cut in half lengthways, showing the board, display and sensor|The finished stack, cut in half. USB is on the left and the sensor's ports are on the right.}}
+</div>
+<ol class="steps">
+<li>Put the board in the case before you solder anything. The end marked 24 goes to the USB hole. If it's tight, file up to 0.6 mm off the end marked 1.</li>
+<li>Fit the two 11-pin sockets in rows 21 to 11, in the 2nd and 9th holes across. Plug the display in to hold them straight while you solder.</li>
+<li>Fit the JST header in row 2, in the 4th to 7th holes.</li>
+<li>Look at it from the screen side with USB at the top. The socket on the left carries power and data. Wire it as in the table.</li>
+<li>Trim every leg underneath to less than 2.5 mm.</li>
+<li>Use a meter to check that the red wire reaches the sensor's VDD pin. This is the one mistake that kills the sensor.</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>Wire</th><th>Sensor pin</th><th>Display pin</th><th>Board row</th></tr></thead>
+<tbody>
+<tr><td>Black</td><td>3, GND</td><td>GND</td><td>19</td></tr>
+<tr><td>Red</td><td>2, VDD</td><td>3V3, never 5 V</td><td>18</td></tr>
+<tr><td>Yellow</td><td>1, SCL</td><td>SCL (GPIO19)</td><td>17</td></tr>
+<tr><td>Blue</td><td>4, SDA</td><td>SDA (GPIO18)</td><td>16</td></tr>
+</tbody></table></div>
+
+<h2>Load the program</h2>
+<p>You need a computer with <a href="https://docs.espressif.com/projects/esptool/en/latest/esp32c6/">esptool</a> and <a href="https://docs.micropython.org/en/latest/reference/mpremote.html">mpremote</a>. Loading MicroPython wipes the demo that came on the board.</p>
+<ol class="steps">
+<li>Install the two tools: <code>pip install esptool mpremote</code>.</li>
+<li>Download the latest <a href="https://micropython.org/download/ESP32_GENERIC_C6/">MicroPython for ESP32-C6</a>. We used v1.29.0.</li>
+<li>Download and unzip <a href="download/airspeed-firmware.zip">our program</a>, and open a terminal in its folder.</li>
+<li>Plug the display in and find its port. On a Mac, <code>ls /dev/cu.*</code> shows it, usually as <code>/dev/cu.usbmodem101</code>.</li>
+<li>Run the commands below, with your port and your file name.</li>
+</ol>
+<pre><code>esptool --port /dev/cu.usbmodem101 erase-flash
+esptool --port /dev/cu.usbmodem101 write-flash 0 ESP32_GENERIC_C6-v1.29.0.bin
+PORT=/dev/cu.usbmodem101 ./deploy.sh</code></pre>
+<p>If it's stuck on "Connecting", hold BOOT, tap RESET, let go of BOOT, and run the command again.</p>
+<p>Then test one thing at a time, in this order:</p>
+<pre><code>mpremote connect /dev/cu.usbmodem101 run lcd_test.py
+mpremote connect /dev/cu.usbmodem101 run i2c_scan.py
+mpremote connect /dev/cu.usbmodem101 run touch_test.py
+mpremote connect /dev/cu.usbmodem101 reset</code></pre>
+<p>The scan should find the sensor at <code>0x25</code>. If black shows as white, run <code>invert_test.py</code> too.</p>
+{{gap:D21}}
+
+<h2>Put it in the case</h2>
+{{fig:airspeed-apart|The case with its lid lifted off, showing the display and the sensor|Everything goes straight down into the base, and the lid holds it there.}}
+<ol class="steps">
+<li>Press two M3 inserts into the base.</li>
+<li>Lower the board in, display up, USB towards its hole.</li>
+<li>Drop the sensor in at the other end so its two ports slide down the slots. Plug its lead in.</li>
+<li>Tuck the lid's plain end under the lip, lower it, and fit two M3 × 8 countersunk screws.</li>
+</ol>
+{{part:airspeed_case_base}}
+{{part:airspeed_case_lid}}
+
+<h2>Fit the Pitot tube</h2>
+{{gap:D8}}
+{{fig:pitot-post|The top of the exhaust chamber cut in half, with a gold tube pushed through its post and two blue hoses going up through the roof|The exhaust chamber cut down the middle. The tube is gold and the hoses are blue. The air comes from the left. We haven't measured the tube's length, so yours may stick out more or less.}}
+<p>This is easiest before the exhaust chamber goes on the tunnel.</p>
+<ol class="steps">
+<li>Drill two holes through the roof of the exhaust chamber, one behind the other, just behind the post. Make them the same size as your hose, so little air leaks in. The STL doesn't have these holes.</li>
+<li>Push the tube into the front of the post, with its tip towards the test section. The tip and the holes along its side must stick out in front of the post.</li>
+<li>Push a hose onto each port. The ports sit in the slot at the back of the post.</li>
+<li>Feed each hose out through its own hole in the roof.</li>
+<li>When you bolt the chamber on, pass the tube through the safety grille. It lines up with the middle gap in the second row down.</li>
+<li>Check that the tube points straight into the wind.</li>
+</ol>
+{{part:pitot_holder}}
+
+<h2>Put it on the tunnel</h2>
+{{fig:airspeed-fitted|The display in its orange holster on an aluminium upright|The holster on the right-hand upright. The screen tips up 15° so you can read it standing.}}
+<ol class="steps">
+<li>Drop an M5 T-nut into the front of the upright between the test section and the exhaust chamber.</li>
+<li>Bolt the holster on with one M5 × 10. The ridge on its back sits in the groove and stops it turning.</li>
+<li>Slide the case in from the right until it stops.</li>
+<li>Push the hose from the tip hole onto the sensor's <strong>+</strong> port, and the hose from the side holes onto the <strong>−</strong> port.</li>
+<li>Tighten the bolt again after a week. PLA slowly gives way under a bolt head.</li>
+</ol>
+{{part:airspeed_case_mount}}
+
+<h2>Use it</h2>
+<ul>
+<li><strong>Zero:</strong> with the fan off, hold the left third of the screen for about a second. It also does this by itself 3 seconds after you plug it in.</li>
+<li><strong>Units:</strong> tap the middle.</li>
+<li><strong>Clear the highest reading:</strong> tap the right.</li>
+<li><strong>Switch between the wide and tall layouts:</strong> tap the screen in the first 3 seconds after you plug it in.</li>
+</ul>
+<p>If the speed stays at zero or goes negative with the fan on, swap the two hoses. Below about 5 m/s the second decimal place is just noise.</p>
