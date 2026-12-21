@@ -46,8 +46,8 @@ Update it when a part is finished or something about the rig is learned.
 - **Pitot tube:** at the end of the inspection chamber (user, 2026-12-14). A standard metal
   model-aircraft tube, sold as "Broco Pitot Tube, Airspeed Sensor, Metal" (user, 2026-12-21; length
   not recorded). It sits in the post built into the exhaust chamber: 4.1 mm hole, 32 mm below the
-  roof line, on the centre line. The hoses leave through two holes in the chamber roof (photo) that
-  are not in the STL. `parts/fusion/pitot_holder.stl` is the same post on its own, with a 4.0 mm hole.
+  roof line, on the centre line. The hoses leave through two holes in the chamber roof (photo),
+  drilled by hand (user, 2026-12-21, "I think"), so they are not in the STL. `parts/fusion/pitot_holder.stl` is the same post on its own, with a 4.0 mm hole.
 - **Fan speed:** a Heschen SZW26-20/0-3.2 rotary cam switch, 0-1-2-3 (user, 2026-12-21). The fan's
   motor has a live terminal per speed (1, 2, 3) and N; max 0.81 A, 6 A fuse (wiring
   diagram on page 8 of `docs/datasheets/ruck_em250_e2m01_127317.pdf`, which also lists ruck's own switch, MTS 10). The two yellow rings are part of the fan. The ~10 m/s above is at full speed. Speed 1 gives
