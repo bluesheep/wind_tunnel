@@ -60,7 +60,7 @@ Update it when a part is finished or something about the rig is learned.
   The slot sizes in `lib/vitamins/profile_2020.scad` are typical values, not measured.
 - **Joints** (user, 2026-12-21): foam tape between the big sections. Contraction to inlet box: 28 × M5 into
   T-nuts. Contraction and exhaust chamber to test section: side bolts only; the four corner holes at each end,
-  in line with the rails' centre bores, are empty. The contraction is PETG.
+  in line with the rails' centre bores, are empty. The contraction is PETG, wide flange down.
 - **MDF panels** (user, 2026-12-21): printed corner brackets (`parts/fusion/corner_bracket.stl`) with M3 screws and
   M3 drop-in nuts, two per bracket. The face marked M3 has a pocket for an M3 nut behind it and goes against the
   panel: 17 mm + 3 mm MDF = flush with the 20 mm rail; matt black spray paint on the inside.
