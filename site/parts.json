@@ -21,10 +21,10 @@
   "kind": "original",
   "group": "tunnel",
   "page": "test-section",
-  "qty": "Not recorded",
-  "status": "Not confirmed as fitted",
-  "blurb": "Has an M3 hole 19.8 mm in from both edges, which matches a panel corner, and a 5 mm hole for the rail. It probably holds the MDF floor and back.",
-  "hardware": "1 M3 bolt, 1 M5 bolt and T-nut each (our guess)"
+  "qty": "20: test section 8, inlet box 12",
+  "status": "On the rig",
+  "blurb": "Has an M3 hole 19.8 mm in from both edges, which matches a panel corner, and a hole for each of the two rails. One at each corner holds an MDF panel in the frame.",
+  "hardware": "1 M3 × 8 button head and nut, 2 M3 × 8 cap heads with washers and T-nuts, each"
  },
  {
   "id": "panel_clip",
@@ -51,6 +51,7 @@
   "qty": "4",
   "status": "On the rig",
   "blurb": "The big rounded corners at the wide end.",
+  "material": "PETG",
   "hardware": "M5 bolts and nuts, see the bolt table",
   "camera": [
    60,
@@ -67,6 +68,7 @@
   "qty": "4",
   "status": "On the rig",
   "blurb": "Fills the gap between two inlet corners, one on each side.",
+  "material": "PETG",
   "hardware": "M5 bolts and nuts, see the bolt table",
   "camera": [
    60,
@@ -83,6 +85,7 @@
   "qty": "4",
   "status": "On the rig",
   "blurb": "The second ring. Four of these make the whole ring, with a seam in the middle of each side.",
+  "material": "PETG",
   "hardware": "M5 bolts and nuts, see the bolt table",
   "camera": [
    60,
@@ -99,7 +102,8 @@
   "qty": "1",
   "status": "On the rig",
   "blurb": "The narrow end, in one piece. It brings the tunnel down to 200 × 200 mm and bolts to the test section. It is 250 mm square, so check that your printer can take it.",
-  "hardware": "20 M5 bolts: 16 into T-nuts, 4 into the ends of the long rails",
+  "material": "PETG",
+  "hardware": "28 M5 bolts: 12 into the middle ring with nuts, 16 into T-nuts",
   "camera": [
    65,
    0,
@@ -239,7 +243,7 @@
   "material": "PETG",
   "settings": "0.20 mm Standard, 2 walls, 15%",
   "supports": "None",
-  "hardware": "16 M5 bolts: 12 into T-nuts, 4 into the ends of the long rails. 1 hose clip",
+  "hardware": "12 M5 bolts into T-nuts, 1 hose clip",
   "camera": [
    70,
    0,
@@ -395,7 +399,7 @@
   "group": "instruments",
   "page": "smoke",
   "qty": "1",
-  "status": "Not confirmed as fitted",
+  "status": "On the rig",
   "blurb": "A 48 mm disc that sticks to the floor of the inlet box. The rake's foot is glued into its wing-shaped pocket.",
   "camera": [
    45,

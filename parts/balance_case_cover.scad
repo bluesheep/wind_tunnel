@@ -10,7 +10,7 @@
 // SUPPORTS:    None (the microSD window's lead-in is a 45° chamfer at the bed)
 // INFILL:      3 walls, 15% gyroid
 // HARDWARE:    4x M3x8 countersunk (into the body's M3 inserts)
-// STATUS:      draft v2 (2026-12-04): microSD window and reset hole (v1 blocked both).
+// STATUS:      printed-ok (reported 2026-12-21, print date not recorded). v2 (2026-12-04): microSD window and reset hole (v1 blocked both).
 //              v1 printed-ok 2026-12-02, see docs/print-log.md.
 // SOURCE:      Original.
 

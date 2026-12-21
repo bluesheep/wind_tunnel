@@ -12,7 +12,7 @@
 //              is 45°. Brim recommended (68 mm tall on a 9.5 × 38 mm footprint).
 // INFILL:      4 walls, 15% gyroid (the 1.8 mm walls print solid, so it holds smoke)
 // HARDWARE:    None
-// STATUS:      draft
+// STATUS:      printed-ok (reported 2026-12-21, print date not recorded)
 // SOURCE:      Original. Ported from single_rake.py (CadQuery), claude.ai chat 2026-12-19.
 
 MATERIAL = "PLA";    // [PLA, PETG]

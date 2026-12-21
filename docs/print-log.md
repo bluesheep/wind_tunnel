@@ -7,6 +7,8 @@ One row per print, newest first.
 
 | Date | Part (variant) | Commit | Material | Profile | Result | Change made |
 |---|---|---|---|---|---|---|
+| not recorded (reported 2026-12-21) | smoke rake: foot, mids, head, nozzle with the thicker wall (which bore not reported) | not reported | not reported | not reported | ok | none. User: "printed, works". |
+| not recorded (reported 2026-12-21) | balance_case v2: body, cover, plunger | not reported | not reported | not reported | ok | none. User: "printed, fits". |
 | 2026-12-19 | smoke rake nozzle (which bore, and whether the chat's STL or the repo's, not reported) | not reported (chat STL, or b642eb4 + uncommitted smoke_rake files) | PLA | not reported | hard to print: wobbles near the top | `parts/smoke_rake/common.scad` NOZ_WALL 1.35 → 2.25: tube OD for the 4 mm bore 6.7 → 8.5 (about 2.8× stiffer), 6 mm bore now a straight 10 mm OD (about 2× stiffer). Header now says print 3-4 at once. |
 | 2026-12-19 | panel_clip v2 (4 of 8: 1 test + 3 for the panel) | b642eb4 + uncommitted panel_clip files | PETG | 0.20mm Standard @Elegoo CC2 0.4 nozzle (settings not reported) | ok | none. Reported 2026-12-19: "pretty good". v2 fingers are printed leaning 1.25° towards the rail, so they are bent 1.0 mm when fitted (v1: 0.3 mm); same 36 mm length and outside size as v1. Estimated against v1: about 3x the hold when fitted, about 1.5x the pull-out. Forces not measured. |
 | 2026-12-16 | panel_clip (1 of 8) | b642eb4 + uncommitted panel_clip files | PETG | 0.20mm Standard @Elegoo CC2 0.4 nozzle (settings not reported) | ok | none. One test clip, reported 2026-12-16: clicks into the rail's V and holds. The PETG finger feels bendy; pull-out force not measured (estimate about 3 N per click, 26 N per panel). |

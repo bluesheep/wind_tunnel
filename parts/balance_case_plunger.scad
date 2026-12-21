@@ -9,7 +9,7 @@
 // SUPPORTS:    None
 // INFILL:      100% (it is all walls at this size)
 // HARDWARE:    None
-// STATUS:      draft
+// STATUS:      printed-ok (reported 2026-12-21, print date not recorded)
 // SOURCE:      Original.
 
 MATERIAL = "PLA";   // [PLA, PETG]

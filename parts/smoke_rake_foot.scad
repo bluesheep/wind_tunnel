@@ -10,7 +10,7 @@
 // SUPPORTS:    None. The plug floor bridges about 3 mm; the tail's neck widens at 45°.
 // INFILL:      4 walls, 15% gyroid (the 1.35-1.8 mm walls print solid, so it holds smoke)
 // HARDWARE:    1x cable tie; 8 mm ID silicone hose (not in lib: bought to suit)
-// STATUS:      draft
+// STATUS:      printed-ok (reported 2026-12-21, print date not recorded)
 // SOURCE:      Original. Ported from single_rake.py (CadQuery), claude.ai chat 2026-12-19.
 
 MATERIAL = "PLA";    // [PLA, PETG]

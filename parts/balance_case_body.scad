@@ -14,7 +14,7 @@
 // INFILL:      4 walls, 20% gyroid
 // HARDWARE:    2x M5x10 socket cap + 2x M5 drop-in T-nut (rail), 4x M3 heat-set insert
 //              (cover screws: see balance_case_cover)
-// STATUS:      draft v2 (2026-12-04): plunger guides replace the 6 mm power poke hole;
+// STATUS:      printed-ok (reported 2026-12-21, print date not recorded). v2 (2026-12-04): plunger guides replace the 6 mm power poke hole;
 //              unit channels 0.05 per side (were 0.15, units rattled side to side).
 //              v1 printed-ok 2026-12-02, see docs/print-log.md.
 // SOURCE:      Original.

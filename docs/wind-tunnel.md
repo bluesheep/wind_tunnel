@@ -42,7 +42,8 @@ Update it when a part is finished or something about the rig is learned.
   photo: re-wrap it before closing the case.
 - **Model and balance:** the model stands on a strut up through the floor. The two load
   cells (read by the balance case's Weight-I2C units) measure lift and drag. Which plug is
-  which isn't recorded.
+  which isn't recorded. The lift cell was calibrated again after August 2026 (user, 2026-12-21), but the new
+  numbers are only on the Core2: `firmware/balance/lift_drag.py` still has the old ones.
 - **Pitot tube:** at the end of the inspection chamber (user, 2026-12-14). A standard metal
   model-aircraft tube, sold as "Broco Pitot Tube, Airspeed Sensor, Metal" (user, 2026-12-21; length
   not recorded). It sits in the post built into the exhaust chamber: 4.1 mm hole, 32 mm below the
@@ -57,6 +58,12 @@ Update it when a part is finished or something about the rig is learned.
   (two at each of the 16 corners of the two frames); 50 M3 drop-in nuts; 2 × 1 m slot covers. The airspeed mount is built for V-slot
   (`PROFILE = "vslot"`) and its key fits the groove, so treat the frame as V-slot.
   The slot sizes in `lib/vitamins/profile_2020.scad` are typical values, not measured.
+- **Joints** (user, 2026-12-21): foam tape between the big sections. Contraction to inlet box: 28 × M5 into
+  T-nuts. Contraction and exhaust chamber to test section: side bolts only; the four corner holes at each end,
+  in line with the rails' centre bores, are empty. The contraction is PETG.
+- **MDF panels** (user, 2026-12-21): printed corner brackets (`parts/fusion/corner_bracket.stl`) with M3 screws and
+  M3 drop-in nuts, two per bracket. The face marked M3 has a pocket for an M3 nut behind it and goes against the
+  panel: 17 mm + 3 mm MDF = flush with the 20 mm rail; matt black spray paint on the inside.
 - **Fixing to the frame:** M5 drop-in T-nuts plus M5 socket caps (`STOCK_TNUTS`, `STOCK_SCREWS`).
   A bolt must reach 3/4 through the T-nut but stop 0.3 mm above the channel floor:
   `tnut_reach_min()` / `tnut_reach_max()`.
@@ -78,11 +85,11 @@ Update it when a part is finished or something about the rig is learned.
 | Part | Files | Status |
 |---|---|---|
 | Airspeed display: case (base + lid) on a holster on the 2020 upright | `parts/airspeed_case_*.scad`, `parts/airspeed_case/common.scad`, `assemblies/airspeed_case.scad`, `assemblies/airspeed_mount.scad` | printed-ok 2026-12-01 |
-| Balance electronics: Core2 + PaHub + 2x Weight-I2C, under the front bottom rail | `parts/balance_case_*.scad`, `parts/balance_case/common.scad`, `assemblies/balance_case.scad` | v1 printed-ok 2026-12-02; v2 draft (plunger, microSD window, tighter channels) |
+| Balance electronics: Core2 + PaHub + 2x Weight-I2C, under the front bottom rail | `parts/balance_case_*.scad`, `parts/balance_case/common.scad`, `assemblies/balance_case.scad` | v1 printed-ok 2026-12-02; v2 (plunger, microSD window, tighter channels) printed-ok, reported 2026-12-21 |
 | Fan exhaust guard: 2 halves + hose clip on the ruck EM 250's outlet spigot | `parts/fan_grille_half.scad` (print 2), `parts/fan_grille/common.scad`, `assemblies/fan_grille.scad` | printed-ok 2026-12-04 |
 | Clear panel clips: 4 per panel, bolted on; panel clicks into the frame flush with the inside | `parts/panel_clip.scad` (print 8), `parts/panel_clip/common.scad`, `assemblies/panel_clip.scad` | v2 (fingers printed leaning in) printed-ok 2026-12-19: 4 of 8, one panel's set; 4 still to print for the other panel. v1 test clip (2026-12-16) was bendy |
 | LED light: Neewer 176S on a tilting bracket on the back top rail | `parts/light_mount_base.scad`, `parts/light_mount_carrier.scad`, `parts/light_mount/common.scad`, `assemblies/light_mount.scad` | printed-ok 2026-12-06 |
-| Smoke rake, one outlet: strut in the existing Rake Base on the inlet floor | `parts/smoke_rake_*.scad` (print 2 mids), `parts/smoke_rake_nozzle.json`, `parts/smoke_rake/common.scad`, `assemblies/smoke_rake.scad` | draft, not printed; the chat's version is printing (2026-12-19) |
+| Smoke rake, one outlet: strut in the existing Rake Base on the inlet floor | `parts/smoke_rake_*.scad` (print 2 mids), `parts/smoke_rake_nozzle.json`, `parts/smoke_rake/common.scad`, `assemblies/smoke_rake.scad` | printed-ok, reported 2026-12-21 |
 
 ### Airspeed display
 
@@ -129,7 +136,7 @@ Update it when a part is finished or something about the rig is learned.
 2. **Not measured:** Core2 side-port positions (scaled off the drawing), PaHub output
    socket positions, Grove and HT3.96 plug sizes, USB-C overmold size. They fitted fine with
    these values. Measure them only if a fit goes wrong (`lib/vitamins/m5stack.scad`).
-3. **v2 not printed yet.** Unchecked: the microSD and reset positions (scaled off the
+3. **v2 is printed and fits** (user, 2026-12-21). Not reported one by one: the microSD and reset positions (scaled off the
    drawing's bottom view), the power button's travel (`PL_PRESS` 0.5 assumed), and whether
    0.05 per side (`UCLR_X`) is snug but still slides.
 
@@ -200,7 +207,7 @@ Update it when a part is finished or something about the rig is learned.
 ### Smoke rake
 
 - **What:** one smoke streak. A hollow aerofoil strut stands in the inlet, upstream of the
-  contraction, in the existing Rake Base (48 mm disc with an aerofoil pocket and a 9 mm hole,
+  contraction (behind the mesh, centred; user, 2026-12-21), in the existing Rake Base (48 mm disc with an aerofoil pocket and a 9 mm hole,
   printed before this repo). One nozzle at the top points downstream: right, seen from the
   front. Designed in a claude.ai chat on 2026-12-19 as CadQuery, then ported here. The chat's
   STLs in `~/Downloads` are not these parts: their walls and joints differ, so don't mix them.
@@ -233,7 +240,7 @@ Update it when a part is finished or something about the rig is learned.
 
 **Open items:**
 
-1. **Not printed.** Print the foot first: it checks the strut outline against the real
+1. **Printed and works** (user, 2026-12-21). For a reprint, print the foot first: it checks the strut outline against the real
    pocket (`gap("slide")` 0.10, calibrated PLA, against a base of unknown material) and the
    tail against the 9 mm hole.
 2. **Not recorded:** where the base sits in the inlet (relative to the flow straightener and

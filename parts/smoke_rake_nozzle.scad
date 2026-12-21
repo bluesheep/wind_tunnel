@@ -16,7 +16,7 @@
 //              under the 1.6 functional minimum on purpose: the nozzle carries only itself.
 //              A bought 10 × 8 mm tube cut to 95 mm is the sturdier 8 mm option.
 // HARDWARE:    None
-// STATUS:      draft
+// STATUS:      printed-ok (reported 2026-12-21, print date not recorded)
 // SOURCE:      Original. Ported from single_rake.py (CadQuery), claude.ai chat 2026-12-19.
 
 MATERIAL = "PLA";    // [PLA, PETG]
