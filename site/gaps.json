@@ -29,7 +29,7 @@
   {"id": "D8", "level": "blocks",
    "ask": "Which Pitot tube is fitted, and what holds it?",
    "until": "Not known until 2026-12-21.",
-   "answer": "The tube is the plain metal kind sold for model aircraft, with two hose ports at the back. Ours was sold as \"Broco Pitot Tube, Airspeed Sensor, Metal\". It pushes into the small post inside the exhaust chamber. The hole there is 4.1 mm, so look for a tube 4 mm across."},
+   "answer": "The tube is the plain metal kind sold for model aircraft, with two hose ports at the back. Ours was sold as \"Broco Pitot Tube, Airspeed Sensor, Metal\". It pushes into the small post inside the exhaust chamber. The hole there is 4.1 mm, so look for a tube 4 mm across. A common size is 100 mm long, with 2.5 mm hose ports."},
   {"id": "D9", "level": "blocks",
    "ask": "How was the contraction printed?",
    "until": "We need the material, which way up each piece went, and whether the middle corners have 2 or 3 bolts along each seam. The files shown here have 3."},

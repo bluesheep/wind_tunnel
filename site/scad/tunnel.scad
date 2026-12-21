@@ -4,7 +4,7 @@
 // x = 0 is the upstream face of the test section's 2020 frame, y = z = 0 the tunnel's centreline.
 //
 // Where the numbers come from:
-//   original parts   site/originals/*.stl. Each keeps the coordinates it was exported in, so
+//   original parts   parts/fusion/*.stl. Each keeps the coordinates it was exported in, so
 //                    the offsets below are read off the STLs (bolt patterns and faces line up).
 //   repo parts       out/site-build/kit_*.stl, exported from parts/*/common.scad by build.py
 //   settling chamber the "settling chamber rev 8" drawing (500 x 500 x 350). Panels are
@@ -23,7 +23,7 @@ function _row(table, key) = table[search([key], table)[0]];
 
 $fa = 3; $fs = 1;
 
-ORIG = "../originals/";
+ORIG = "../../parts/fusion/";
 KIT  = "../../out/site-build/kit_";
 
 FRAME_L = 500;  // the long rails run full length (photos, and panels ordered at 460)

@@ -3,7 +3,7 @@
 // GAP spreads the three rings along X and the pieces of each ring outwards.
 
 GAP = 45;
-ORIG = "../originals/";
+ORIG = "../../parts/fusion/";
 $fa = 3; $fs = 1;
 
 module ring(dx, name, dir, colour)

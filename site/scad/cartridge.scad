@@ -12,7 +12,7 @@ MESH_T = 0.5;       // #20 mesh, 0.25 mm wire, woven
 BOX    = 500;       // inside of the box
 SHOW   = 170;       // how much of the box's corner to draw
 
-ORIG = "../originals/";
+ORIG = "../../parts/fusion/";
 $fa = 3; $fs = 0.6;
 
 // ring in the YZ plane, recessed side at x = 0, mesh side at x = RING_T

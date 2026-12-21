@@ -39,13 +39,10 @@ top of `assets/style.css`. On a guide page a gold block means "you are here", an
 "detail needed". The highlight in the 3D pictures is `ACTIVE` in `scad/tunnel.scad`: it is a
 little brighter than the logo's gold so that it matches once the picture is shaded.
 
-## The 19 original STLs
+## The 19 Fusion 360 parts
 
-`originals/` holds the owner's own earlier designs, drawn outside this repo and released under
-CC0 1.0 (confirmed 2026-12-21, D1). They have no `.scad` source, so the site marks them "No drawing file".
-`ramp_back_right` is the owner's "Ramp Back 1". `ramp_back_left` is "Ramp Back 2", turned over so it sits
-flat on the bed; its shape is unchanged.
-To hide their downloads again, set `publish_original_stls` to `false` in `config.json`.
+Their STLs are in `../parts/fusion/`, which has its own README. They have no `.scad` source, so the site
+marks them "No drawing file". To hide their downloads, set `publish_original_stls` to `false` in `config.json`.
 
 ## What the build checks
 

@@ -23,6 +23,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
+FUSION = ROOT / "parts" / "fusion"   # the parts drawn in Fusion 360, STL only
 OUT = ROOT / "out"
 WORK = OUT / "site-build"
 WWW = OUT / "site"
@@ -112,7 +113,7 @@ def pool(fn, jobs):
 
 def stl_path(part, variant=None):
     if part["kind"] == "original":
-        return SITE / "originals" / f"{part['id']}.stl"
+        return FUSION / f"{part['id']}.stl"
     return OUT / (f"{part['id']}-{variant}.stl" if variant else f"{part['id']}.stl")
 
 
@@ -123,7 +124,7 @@ def shot(name, scad, cam, defs=(), proj="p", size=(1600, 1100), extra=()):
 
 
 def shots():
-    orig = list((SITE / "originals").glob("*.stl"))
+    orig = list(FUSION.glob("*.stl"))
     kits = list(WORK.glob("kit_*.stl"))
     out = [shot(f"rig-{h}", "site/scad/tunnel.scad", (72, 0, 18), [f'HL="{h}"'], size=(2400, 1200),
                 extra=orig + kits)

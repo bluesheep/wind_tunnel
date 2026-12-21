@@ -7,7 +7,7 @@ Goal: **every part can be regenerated exactly, and nothing is designed twice.**
 
 ## 1. Golden rules
 
-1. **Parts are code.** Every part is an OpenSCAD file. STL/3MF files are build outputs in `out/` and are never edited or committed.
+1. **Parts are code.** Every part is an OpenSCAD file. STL/3MF files are build outputs in `out/` and are never edited or committed. The one exception is `parts/fusion/`: 19 older parts drawn in Fusion 360, kept as STLs until they are redrawn (see its README).
 2. **No magic numbers.** Every dimension is a named parameter at the top of the part file, with units and a comment.
 3. **Measured printer behaviour lives in one place: `lib/printer.scad`.** Clearances, hole shrink and elephant's-foot values are never typed into a part. If a fit is wrong, fix the table, not the part.
 4. **Reuse before writing.** Read `lib/` before adding geometry. If you write the same helper twice, move it into `lib/` and use it from both places.
@@ -161,6 +161,7 @@ parts/
   <name>.scad        one printable part per file, in print orientation
   <name>.json        optional variants (customizer parameter sets)
   <project>/common.scad   shared geometry for a multi-part design (not built directly)
+  fusion/            older parts drawn in Fusion 360: committed STLs, source and licence in its README
 assemblies/
   <project>.scad     printed parts + vitamins; MODE view / section / clash. Never printed.
 calibration/
@@ -227,7 +228,7 @@ Override a parameter for a one-off check: `openscad -D 'length=120' -o /tmp/x.st
 
 ## 9. Do not
 
-- Edit or commit STL/3MF files
+- Edit STL/3MF files, or commit any outside `parts/fusion/`
 - Type a clearance, hole offset or tolerance number into a part
 - Copy a part file to make a variant
 - Import an external STL without recording its source and licence in the part header
