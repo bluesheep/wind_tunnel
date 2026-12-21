@@ -1,0 +1,8 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "4mm": { "NOZ_BORE": "4" },
+        "6mm": { "NOZ_BORE": "6" },
+        "8mm": { "NOZ_BORE": "8" }
+    }
+}

@@ -49,17 +49,17 @@ Process profiles (0.4 nozzle):
 
 ## 3. Materials
 
-| | PLA | PETG |
-|---|---|---|
-| Filament profile | `Elegoo PLA @ECC2 - Copy` | `Elegoo RAPID PETG @ECC2 - Copy` |
-| Nozzle temp | 210 °C | 250 °C |
-| Tuned values | flow 1.00 | flow 0.95, PA 0.062 |
-| Max volumetric speed | 21 mm³/s | 18 mm³/s |
-| Softens at | about 55 °C | about 75 °C |
-| Strengths | Stiff, accurate, sharp detail, easy | Tough, flexes before breaking, UV/water OK |
-| Weaknesses | Brittle, creeps under constant load, sun/car heat | Strings, slightly less precise, sticks hard to smooth PEI |
-| Enclosure | Lid/door open (avoids heat creep) | Lid closed |
-| Density (for mass) | 1.24 g/cm³ | 1.26 g/cm³ |
+| | PLA | PETG | TPU 95A |
+|---|---|---|---|
+| Filament profile | `Elegoo PLA @ECC2 - Copy` | `Elegoo RAPID PETG @ECC2 - Copy` | `Generic TPU @System - Copy` |
+| Nozzle temp | 210 °C | 250 °C | 230 °C |
+| Tuned values | flow 1.00 | flow 0.95, PA 0.062 | none |
+| Max volumetric speed | 21 mm³/s | 18 mm³/s | profile default |
+| Softens at | about 55 °C | about 75 °C | flexible already |
+| Strengths | Stiff, accurate, sharp detail, easy | Tough, flexes before breaking, UV/water OK | Squeezes to seal and grip, takes impacts, water OK |
+| Weaknesses | Brittle, creeps under constant load, sun/car heat | Strings, slightly less precise, sticks hard to smooth PEI | Slow, strings, no fit values (`gap()` refuses it) |
+| Enclosure | Lid/door open (avoids heat creep) | Lid closed | not recorded |
+| Density (for mass) | 1.24 g/cm³ | 1.26 g/cm³ | about 1.21 g/cm³ (typical) |
 
 **Choose PLA unless** any of these is true. Then choose PETG:
 
@@ -68,7 +68,13 @@ Process profiles (0.4 nozzle):
 3. Snap-fits, clips or anything that must bend
 4. Takes impacts or constant load (clamps, brackets holding weight)
 
-Every part file declares `MATERIAL = "PLA";` or `"PETG"`. The lib refuses to render without it, because clearances depend on it.
+**TPU 95A** only for parts that must squeeze or flex: seals, grommets, feet, bumpers.
+Print it with printer profile `Elegoo Centauri Carbon 2 0.4 nozzle - TPU Normal Z-hop`
+(no retraction) and process `0.20mm Standard @Elegoo CC2 0.4 nozzle - Copy (TPU)`. There
+are no TPU fit values: model the shape it is squeezed to when fitted, and make the printed
+part bigger by a named squeeze parameter (example: `grommet()` in `parts/splice_box/common.scad`).
+
+Every part file declares `MATERIAL = "PLA";`, `"PETG"` or `"TPU"`. The lib refuses to render without it, because clearances depend on it.
 
 PETG on smooth PEI: use the textured plate or glue stick as a release layer, or it can rip the plate surface.
 
@@ -164,6 +170,9 @@ scripts/
 docs/
   print-log.md       every print, what happened, what changed
   wind-tunnel.md     the rig, parts already on it, open items, lessons (read first)
+  datasheets/        makers' data sheets for bought parts (never published on the site)
+firmware/            programs for the airspeed display and the force balance
+site/                the web guide (site/README.md); `make site` builds it into out/site/
 out/                 generated, git-ignored
 ```
 

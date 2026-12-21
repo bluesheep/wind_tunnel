@@ -40,8 +40,10 @@ HOLE_SHRINK = [["PLA", 0.06], ["PETG", 0.20]];
 FOOT_CHAMFER = 0.4;
 
 // ---- Material check -------------------------------------------------------
-assert(MATERIAL == "PLA" || MATERIAL == "PETG",
-       str("Set MATERIAL = \"PLA\" or \"PETG\" in the part file (got ", MATERIAL, ")"));
+// TPU (95A) is for seals, grommets and bumpers. It has no fit values: gap() and hole_d()
+// refuse it, so a TPU part is sized as a deliberate squeeze against its fitted shape.
+assert(MATERIAL == "PLA" || MATERIAL == "PETG" || MATERIAL == "TPU",
+       str("Set MATERIAL = \"PLA\", \"PETG\" or \"TPU\" in the part file (got ", MATERIAL, ")"));
 
 // ---- Functions ------------------------------------------------------------
 function _row(table, key) =
@@ -52,7 +54,7 @@ function _row(table, key) =
 function _mat_col(material) =
     material == "PLA"  ? 1 :
     material == "PETG" ? 2 :
-    assert(false, str("Unknown material: ", material)) 0;
+    assert(false, str("No fit values for ", material, " (lib/printer.scad FIT_TABLE)")) 0;
 
 // Gap per side for a printed-to-printed fit. gap("slide") -> 0.20 for PLA
 function gap(fit, material = MATERIAL) = _row(FIT_TABLE, fit)[_mat_col(material)];

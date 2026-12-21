@@ -5,8 +5,10 @@
 //   Core2 v1.1 (SKU K010-V11): https://docs.m5stack.com/en/core/Core2_v1.1
 //     Dimensioned: 54 x 54 x 16.5; back holes 4x Ø3.2 on 44 x 44; keyhole Ø2.7.
 //     Left side, top to bottom: power button, USB-C, Port A (red Grove). Bottom: microSD,
-//     reset. Right side: speaker. Port positions are SCALED off the drawing (about ±0.5),
-//     not dimensioned. Front rim width and corner radius are estimates.
+//     reset. Right side: speaker. Side and bottom feature positions are SCALED off the
+//     drawing (about ±0.5), not dimensioned; first-angle, so the bottom view sits above the
+//     front view with the back face nearest it. Front rim width and corner radius are estimates.
+//   microSD card: SD Association microSD outline, 11 x 15 x 1.0 (max).
 //   Unit Weight-I2C (SKU U180): https://docs.m5stack.com/en/unit/Unit-Weight%20I2C
 //     Dimensioned: 32 x 24 x 8 body, 11.3 over the HT3.96 header, R4 corners, Grove 10 x 5.2,
 //     header 16 wide and 7.4 tall, LEGO holes Ø5 16 apart, 12 from the Grove end.
@@ -127,12 +129,26 @@ CORE2_LEFT = [["power", 13.9, 8.3, 10.0, 7.6],
               ["usb",   27.0, 8.5,  3.4, 9.3],
               ["porta", 40.9, 7.6,  5.5, 10.4]];
 
+// Bottom-face features: [name, centre from the LEFT edge (facing the screen), centre from
+//                        the BACK face, size along x, size along the depth (z)]. Scaled.
+CORE2_BOTTOM = [["sd",    20.4, 8.5, 13.0, 2.3],     // microSD slot, card goes in upwards
+                ["reset", 42.1, 9.2,  9.6, 7.0]];    // RST button
+
+MICROSD = [11, 15, 1.0];     // card width, length, thickness
+
 function _core2_left(name) = [for (r = CORE2_LEFT) if (r[0] == name) r][0];
 // [y, z] of a left-side feature centre, Core2 frame.
 function core2_left_yz(name) = let(r = _core2_left(name))
     [CORE2_SIZE.y / 2 - r[1], -CORE2_SIZE.z + r[2]];
 // [depth (z), height (y)] of a left-side feature.
 function core2_left_size(name) = let(r = _core2_left(name)) [r[3], r[4]];
+
+function _core2_bottom(name) = [for (r = CORE2_BOTTOM) if (r[0] == name) r][0];
+// [x, z] of a bottom-face feature centre, Core2 frame.
+function core2_bottom_xz(name) = let(r = _core2_bottom(name))
+    [r[1] - CORE2_SIZE.x / 2, -CORE2_SIZE.z + r[2]];
+// [width (x), depth (z)] of a bottom-face feature.
+function core2_bottom_size(name) = let(r = _core2_bottom(name)) [r[3], r[4]];
 
 module core2_outline2d(grow = 0) {
     rrect2d([CORE2_SIZE.x + 2 * grow, CORE2_SIZE.y + 2 * grow], CORE2_R + grow, center = true);
@@ -147,6 +163,16 @@ module m5_core2() {
     // left-side features, shown as shallow dark patches
     color("#111") for (r = CORE2_LEFT) let(c = core2_left_yz(r[0]))
         translate([-s.x / 2 - 0.05, c[0] - r[4] / 2, c[1] - r[3] / 2]) cube([0.1, r[4], r[3]]);
+    color("#111") for (r = CORE2_BOTTOM) let(c = core2_bottom_xz(r[0]))
+        translate([c[0] - r[3] / 2, -s.y / 2 - 0.05, c[1] - r[4] / 2]) cube([r[3], 0.1, r[4]]);
+}
+
+// microSD card fully in its slot (Core2 frame): its end is flush with the bottom face and it
+// comes out straight down the screen's -y.
+module m5_core2_sd_card() {
+    c = core2_bottom_xz("sd");
+    color("#333") translate([c[0] - MICROSD.x / 2, -CORE2_SIZE.y / 2, c[1] - MICROSD.z / 2])
+        cube([MICROSD.x, MICROSD.y, MICROSD.z]);
 }
 
 // Cable plugs in the Core2's left side (Core2 frame).

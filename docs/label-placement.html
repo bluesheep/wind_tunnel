@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- One-page A4 checklist of where each wind tunnel sticker goes. Source for
+     out/label-placement.pdf (print with Chrome: see docs/labels.md). Sticker list: docs/labels.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wind tunnel label placement</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #000; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 1mm; }
+  .lead { margin: 0 0 4mm; color: #333; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 0.3mm solid #999; padding: 1.6mm 2mm; text-align: left; vertical-align: middle; }
+  th { background: #eee; font-size: 9.5pt; }
+  td.tick { width: 9mm; }
+  td.tick::before { content: ""; display: block; width: 4mm; height: 4mm; border: 0.35mm solid #000; margin: auto; }
+  td.sticker { width: 42%; font-weight: 600; }
+  tr.area td { background: #f3f3f3; font-weight: 700; font-size: 9.5pt; text-transform: uppercase;
+               letter-spacing: 0.04em; padding: 1.2mm 2mm; }
+</style>
+</head>
+<body>
+<h1>Wind tunnel label placement</h1>
+<p class="lead">37 stickers in 22 spots, inlet (left) to fan (right), seen from the front. 14 December 2026.</p>
+<table>
+  <thead><tr><th>✓</th><th>Sticker</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr class="area"><td colspan="3">Inlet end</td></tr>
+    <tr><td class="tick"></td><td class="sticker">AIR IN ➜, KEEP INLET CLEAR</td><td>Front face of the inlet, side by side</td></tr>
+    <tr><td class="tick"></td><td class="sticker">① FLOW STRAIGHTENER</td><td>Front of the flow straightening section</td></tr>
+    <tr><td class="tick"></td><td class="sticker">② MESH SCREEN</td><td>Front, level with the mesh</td></tr>
+    <tr><td class="tick"></td><td class="sticker">Ⓐ SMOKE IN</td><td>Beside the smoke barb</td></tr>
+    <tr><td class="tick"></td><td class="sticker">③ CONTRACTION, AIRFLOW ➜</td><td>Front of the contraction, arrow below the name</td></tr>
+
+    <tr class="area"><td colspan="3">Inspection chamber</td></tr>
+    <tr><td class="tick"></td><td class="sticker">④ TEST SECTION, AIRFLOW ➜</td><td>Front panel, bottom left corner, arrow to its right</td></tr>
+    <tr><td class="tick"></td><td class="sticker">Ⓓ STRUT</td><td>Front panel, bottom edge, in front of the strut</td></tr>
+    <tr><td class="tick"></td><td class="sticker">Ⓑ PITOT TUBE</td><td>Front panel, right-hand end, level with the tube</td></tr>
+    <tr><td class="tick"></td><td class="sticker">NOTHING LOOSE INSIDE</td><td>Front panel, top left corner</td></tr>
+    <tr><td class="tick"></td><td class="sticker">FAN OFF BEFORE REMOVING ×2</td><td>Front panel top right corner; top panel front right corner</td></tr>
+
+    <tr class="area"><td colspan="3">Airspeed display (upright between the chambers)</td></tr>
+    <tr><td class="tick"></td><td class="sticker">Ⓒ AIRSPEED</td><td>Upright, just below the display</td></tr>
+    <tr><td class="tick"></td><td class="sticker">TOTAL and STATIC dot pairs</td><td>One on a tape flag round each tube; its twin beside that tube's barb</td></tr>
+
+    <tr class="area"><td colspan="3">Balance case and load cells (under the chamber)</td></tr>
+    <tr><td class="tick"></td><td class="sticker">Ⓖ FORCE BALANCE</td><td>Right-hand side wall of the case</td></tr>
+    <tr><td class="tick"></td><td class="sticker">POWER, USB: KEEP IN</td><td>Left wall: by the plunger end, and by the USB-C cable</td></tr>
+    <tr><td class="tick"></td><td class="sticker">microSD, RESET</td><td>Cover: by the card window (left), by the 4 mm reset hole (right)</td></tr>
+    <tr><td class="tick"></td><td class="sticker">Ⓔ LIFT, Ⓕ DRAG</td><td>On the lift and drag load cells</td></tr>
+    <tr><td class="tick"></td><td class="sticker">LIFT and DRAG dot pairs</td><td>One on each load-cell plug; its twin beside that plug's notch in the cover</td></tr>
+
+    <tr class="area"><td colspan="3">Exhaust chamber and fan</td></tr>
+    <tr><td class="tick"></td><td class="sticker">⑤ EXHAUST CHAMBER, AIRFLOW ➜</td><td>Front of the white chamber, arrow below the name</td></tr>
+    <tr><td class="tick"></td><td class="sticker">⑥ FAN, AIR OUT ➜</td><td>Fan housing: name facing the front, arrow beside the outlet</td></tr>
+    <tr><td class="tick"></td><td class="sticker">⚠ DANGER / MOVING BLADES</td><td>Solid sleeve of the outlet guard</td></tr>
+    <tr><td class="tick"></td><td class="sticker">FAN SPEED</td><td>Speed controller, beside the knob</td></tr>
+    <tr><td class="tick"></td><td class="sticker">230 V (yellow flag)</td><td>Fan's mains cable, about 10 cm from the controller</td></tr>
+  </tbody>
+</table>
+</body>
+</html>

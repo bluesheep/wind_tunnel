@@ -10,9 +10,29 @@ module socket_screw(size, l) {
     }
 }
 
+// Button / pan head screw, head the size screw_hole(..., "dome") recesses for (DOME_TABLE).
+// Same origin as socket_screw(): underside of the head, head +Z, shank -Z to -l.
+module dome_screw(size, l) {
+    color("#444") {
+        cylinder(d = m_dome_d(size), h = m_dome_h(size));
+        translate([0, 0, -l]) cylinder(d = m_d(size), h = l + EPS);
+    }
+}
+
+// Countersunk screw (ISO 10642), head the size screw_hole(..., "csk") cuts for.
+// Origin: centre of the flat top of the head. Head cone and shank run -Z; l is the
+// overall length, head included (how countersunk screws are sold).
+module csk_screw(size, l) {
+    D = m_csk_d(size);
+    color("#444") {
+        translate([0, 0, -(D - m_d(size)) / 2]) cylinder(d1 = m_d(size), d2 = D, h = (D - m_d(size)) / 2);
+        translate([0, 0, -l]) cylinder(d = m_d(size), h = l + EPS);
+    }
+}
+
 // 1/4"-20 UNC D-ring camera screw (a fold-flat ring on the head, turned by hand).
-// NOT in stock: buy one with a 3/8" thread. Sizes are typical, NOT from a drawing:
-// measure yours and fix them here.
+// One bought for light_mount_carrier (3/8" thread); it pulls the light tight. Sizes are
+// typical, NOT from a drawing: measure it before designing another part around them.
 UNC_QUARTER_D = 6.35;       // 1/4"-20 UNC major diameter
 DRING_HEAD   = [16, 4.5];   // head disc diameter, thickness with the ring folded flat
 DRING_THREAD = 9.5;         // thread length under the head (3/8")

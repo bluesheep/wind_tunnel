@@ -45,6 +45,7 @@ function m_nut_af(s)   = _row(M_TABLE, s)[5];  // hex nut across flats (ISO 4032
 function m_nut_h(s)    = _row(M_TABLE, s)[6];
 function m_insert_d(s) = _row(M_TABLE, s)[7];  // heat-set insert hole diameter
 function m_insert_l(s) = _row(M_TABLE, s)[8];  // heat-set insert length
+function m_csk_d(s)    = 2 * m_d(s) + 0.4;       // countersunk head (ISO 10642 ≈ 2d)
 
 // Domed heads: the larger of ISO 7380 button and ISO 7045 / DIN 7985 pan,
 // so one recess fits either.
@@ -96,10 +97,10 @@ module screw_hole(size, h, head = "socket", head_depth = undef) {
         translate([0, 0, h - hd])
             cylinder(d = hole_d(dia) + 2 * gap("loose"), h = hd + EPS);
     } else if (head == "csk") {
-        D = 2 * m_d(size) + 0.4;                       // ISO 10642 head ≈ 2d
+        D = m_csk_d(size);
         dc = hole_d(m_clear(size));
         translate([0, 0, h - (D - dc) / 2])
-            cylinder(d1 = dc, d2 = D, h = (D - dc) / 2 + EPS);
+            cylinder(d1 = dc, d2 = D + 2 * EPS, h = (D - dc) / 2 + EPS);   // 90°, also past the face
     }
 }
 

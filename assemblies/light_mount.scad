@@ -29,7 +29,7 @@ assert(in_list(ANGLE, ANGLES), str("ANGLE ", ANGLE, " has no index hole; ANGLES 
 // ---- Chamber context (for views and clash; not measured beyond what the user gave) ----
 CHAMBER_W = 200;                   // inside, front to back
 RAIL_SPAN = CHAMBER_W + P2020;     // back top rail to front top rail, centre to centre
-ROOF_T    = 3;                     // polycarbonate roof, assumed
+ROOF_T    = 3;                     // clear acrylic roof (user's order, 2026-12-21)
 SLOT_IN   = 4;                     // roof edge into each rail's inner slot
 
 module roof() {

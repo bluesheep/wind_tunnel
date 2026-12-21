@@ -3,19 +3,20 @@
 // Source: ruck data sheet 127317, dimension drawing "127317 03", Stand 23.10.25:
 //   https://cdn2.lueftungsmarkt.de/artikel/pdf/systemair/vents/127317/127317_de_datenblatt.pdf
 //   English sheet: https://www.justfans.co.uk/250-e2m-etamaster-250-p-1187.html
+//   Copy kept here: docs/datasheets/ruck_em250_e2m01_127317.pdf (2025-05-08, from
+//   https://www.ventila.cz/user/related_files/em_250_e2m_01_katalog-1.pdf)
 // Housing PP-GF30 (plastic). Air 50 °C max in continuous use (data sheet).
 //
 // Origin: centre of the OUTLET spigot's end face. Axis along Z, air leaves along +Z, so the
 // fan is below (z < 0). Only the spigots are used for fits; the housing and foot are drawn
 // roughly, for pictures.
 //
-// Not on the drawing, NOT measured:
-//   - spigot wall thickness (EM250_SPIGOT_WALL is a guess)
-//   - where the impeller sits. The data sheet says "diagonal impeller with downstream
-//     guide vanes", so from the outlet you meet the fixed guide vanes before the impeller,
-//     and the outlet spigot is a plain 25 mm tube. EM250_REACH_MIN is therefore the spigot
-//     length. Measure the real distance (outlet end face to the nearest blade tip) and put
-//     it here if it is more.
+// Not on the drawing:
+//   - spigot wall thickness (EM250_SPIGOT_WALL is a guess, NOT measured)
+//   - where the impeller sits. Measured 2026-12-04 from the outlet end face to the nearest
+//     blade: more than 17 mm (exact value not recorded). EM250_REACH_MIN holds that proven
+//     lower bound. If a design needs more (a taller guard with bigger cells), measure the
+//     exact distance and put it here.
 
 EM250_SPIGOT_D    = 248.9;   // ±0.40, both spigots
 EM250_SPIGOT_TOL  = 0.40;    // ± on the diameter
@@ -25,7 +26,7 @@ EM250_BODY_L      = 215;     // ±1, housing between the spigots
 EM250_BODY_D      = 263.4;   // housing end rings
 EM250_HEIGHT      = 299.3;   // ±1, foot underside to housing top
 EM250_FOOT        = [125, 80];  // foot hole pattern, 4x Ø5: across, along the axis
-EM250_REACH_MIN   = EM250_SPIGOT_L;  // outlet end face -> nearest moving part, at least. NOT measured
+EM250_REACH_MIN   = 17;      // outlet end face -> nearest moving part, at least. Measured > 17, 2026-12-04
 
 module em250_spigot() {
     difference() {

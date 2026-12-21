@@ -13,7 +13,7 @@
 // INFILL:      5 walls, 30% gyroid
 // HARDWARE:    2x M5x10 socket cap + 2x M5 drop-in T-nut (rail). Hinge screws: see
 //              light_mount_carrier.
-// STATUS:      draft
+// STATUS:      printed-ok (2026-12-06, see docs/print-log.md)
 // SOURCE:      Original.
 
 MATERIAL = "PETG";   // [PLA, PETG]

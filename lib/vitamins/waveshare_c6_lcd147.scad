@@ -14,7 +14,10 @@ WS147_GLASS_R   = WS147_R - (WS147_SIZE.y - WS147_GLASS.y) / 2;
 WS147_ACTIVE    = [32.93, 17.75];   // active area, centred on the glass
 WS147_STANDOFF_L = 4.0;             // M2 brass standoffs below the PCB back (10.60 - 6.60)
 WS147_HOLES     = [[2.75, -8.5], [2.75, 8.5], [41.75, -8.5], [41.75, 8.5]];  // M2
-WS147_HDR_X0    = 9.85;             // first header pin from the USB end
+// First header pin from the USB end. The drawing's 9.85 is chained from the USB-end
+// mounting-hole centre (2.75 from the edge), not from the edge: 2.75 + 9.85 = 12.60.
+// Check: 12.60 + 25.40 (10 pitches) + 6.50 = 44.50. Photo of the board agrees (2026-12-09).
+WS147_HDR_X0    = WS147_HOLES[0].x + 9.85;
 WS147_HDR_PINS  = 11;               // pins per row, 2 rows
 WS147_HDR_ROW_Y = 17.78 / 2;        // rows at +-8.89
 

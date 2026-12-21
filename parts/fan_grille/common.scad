@@ -9,7 +9,8 @@
 //
 // Standards (see the "Guard" section and the asserts at the bottom):
 //   BS EN ISO 13857:2019 Table 4: every opening is small enough for its distance to the
-//     fan's moving parts (lib/iso13857.scad). Square cells 9.5 mm: need >= 25 mm, have 33.
+//     fan's moving parts (lib/iso13857.scad). Square cells 9.5 mm: need >= 25 mm, have > 25
+//     (8 mm mesh + blade measured > 17 mm inside the spigot end, 2026-12-04).
 //     Joint gap 1.1-1.9 mm (a slot <= 4 mm): needs >= 2 mm.
 //   BS EN ISO 14120 (fixed guards): it comes off only with a tool (screwdriver on the clip),
 //     and the loosened clip stays on the guard, held between the ridges.

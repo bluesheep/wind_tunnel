@@ -12,8 +12,8 @@
 //              holes)
 // INFILL:      5 walls, 30% gyroid
 // HARDWARE:    4x M3 heat-set insert. 4x M3x10 socket cap (2 pivot, 2 index, through the
-//              base cheeks). 1x 1/4"-20 D-ring camera screw, 3/8" thread (NOT in stock: buy).
-// STATUS:      draft
+//              base cheeks). 1x 1/4"-20 D-ring camera screw, 3/8" thread (bought for this part).
+// STATUS:      printed-ok (2026-12-06, see docs/print-log.md)
 // SOURCE:      Original.
 
 MATERIAL = "PETG";   // [PLA, PETG]

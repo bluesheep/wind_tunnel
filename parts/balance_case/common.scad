@@ -11,33 +11,43 @@
 // (back, under the chamber). Z up. The rail's front face is y = 0, its bottom face z = 0;
 // its bottom slot runs along X at y = RAIL_SLOT_Y. The case is centred on x = 0.
 //
-// Two printed parts:
-//   body   top plate, side walls, front face with the screen window, Core2 pocket, cable
-//          bay, unit channels. Open at the bottom and the back. Printed upside down.
-//   cover  floor and back plate in one L. Closes the bottom and back, and holds the Core2
-//          and the units in. 4 screws from below.
+// Three printed parts:
+//   body     top plate, side walls, front face with the screen window, Core2 pocket, cable
+//            bay, unit channels, power plunger guides. Open at the bottom and the back.
+//            Printed upside down.
+//   cover    floor and back plate in one L. Closes the bottom and back, and holds the Core2
+//            and the units in. 4 screws from below. Windows under the microSD slot and the
+//            reset button.
+//   plunger  pin with a flange that presses the Core2's power button from outside the left
+//            wall.
 //
 // Assembly order. Every part goes in along a straight path; `make clash` sweeps each one.
 //   1. Drop 2 M5 T-nuts into the rail's bottom slot, about BOLT_DX apart.
 //   2. Hold the empty body up to the rail. Push an M5x10 up through each bolt pad from below
 //      (left one in the cable bay, right one in the right bay) and tighten with a 4 mm hex
 //      key. Nothing else is in the body yet, so the key goes straight up.
-//   3. Plug a Grove cable into the Core2's Port A. Slide the Core2 up into its pocket from
+//   3. From inside the empty Core2 pocket, push the plunger out through the port slot and
+//      both guides, pin first, until its flange stops against the inner guide.
+//   4. Plug a Grove cable into the Core2's Port A. Slide the Core2 up into its pocket from
 //      below, screen out. The plug rides up the open slot in the pocket wall into the bay.
-//   4. Plug the USB-C cable in through the left wall.
-//   5. Plug the Core2's Grove cable into the PaHub's input and a Grove cable into each
+//   5. Plug the USB-C cable in through the left wall.
+//   6. Plug the Core2's Grove cable into the PaHub's input and a Grove cable into each
 //      Weight unit. Slide each unit in from the back, Grove end first, until it stops:
 //      PaHub on the left, Weight units in the middle and right.
-//   6. Plug the Weight cables into the PaHub's two far-end outputs, from below.
-//   7. Plug the load-cell plugs onto the Weight units' back ends.
-//   8. Lift the cover on from below; the notches in its back plate pass round the load-cell
+//   7. Plug the Weight cables into the PaHub's two far-end outputs, from below.
+//   8. Plug the load-cell plugs onto the Weight units' back ends.
+//   9. Lift the cover on from below; the notches in its back plate pass round the load-cell
 //      plugs. 4x M3x8 countersunk screws up into the body's inserts.
+// Taking it off the rail: cover, then the Core2 slides down, the plunger comes out into the
+// pocket, and the hex key can reach the bolts again.
 //
 // Units are held: up by the top plate, down by the 45° lips on the channel rails, sideways
 // by the rails, forwards by the front posts, backwards by the cover's back plate.
 // The Core2 is held: back by the pocket wall, forwards by the lips round the window (the
-// bottom lip is on the cover), up by the top plate, down by the cover's wedge, sideways by
-// the pocket walls.
+// bottom lip is on the cover), up by the top plate, down by the cover's wedge (either side
+// of the microSD window), sideways by the pocket walls.
+// The plunger is held: outwards by its flange against the inner guide, inwards by the
+// Core2's side (it rests 0.75 mm off the button), every other way by its two guides.
 
 include <../../lib/all.scad>
 include <../../lib/vitamins/usb_c.scad>
@@ -81,6 +91,24 @@ LIP_TIP    = 0.6;           // lip thickness at its tip
 POST       = [5, 2];        // front stops: width across the channel, length along Y
 PLUG_SPACE = GROVE_PLUG_L + GROVE_BEND;   // in front of the PaHub's input socket
 
+// ---- Power button plunger (separate part) ------------------------------------------------
+// The button is 16 mm in from the outer wall, across the cable bay. A pin runs in two
+// guides, one on the outer wall and one against the pocket wall; the rail bolt's head and
+// hex key pass up the bay between them.
+PL_D       = 4;             // pin diameter
+PL_FLANGE  = [7, 1.2];      // flange on the Core2 end: diameter, thickness
+PL_TIP     = 0.5;           // chamfer on the end you press
+PL_WALL    = 1.35;          // guide wall round the bore, 3 lines
+PL_GUIDE_L = 2.2;           // length of each guide beyond its wall
+PL_PROUD   = 3.5;           // pin end outside the case at rest (2.0 ran flush before the click)
+PL_PRESS   = 1.8;           // travel past touching the Core2 to the click (1.25 was not enough)
+BOLT_PATH_CLR = 0.3;        // guides to the rail bolt head's path up the bay
+
+// ---- Access from below, through the cover -------------------------------------------------
+SD_ACCESS  = [18, 10];      // window under the microSD slot: width (x), depth (Core2 z)
+SD_CHAMFER = 1.5;           // lead-in round the window where it leaves the floor
+RESET_HOLE_D = 4;           // poke hole under the reset button
+
 // ---- Cover screws ---------------------------------------------------------------------
 COVER_SCREW = "M3";
 COVER_HEAD  = "csk";
@@ -89,8 +117,9 @@ BOSS_FRONT_Y = 20;          // front bosses: behind the bolt access in the bays
 
 // ---- Derived ------------------------------------------------------------------------------
 CLR  = gap("loose", CASE_MATERIAL);    // bought parts to printed walls
-FIT  = gap("slide", CASE_MATERIAL);    // cover to body
-UCLR = CLR;                            // units in their channels
+FIT  = gap("slide", CASE_MATERIAL);    // cover to body, plunger in its guides
+UCLR = CLR;                            // units in their channels: up/down, front/back
+UCLR_X = gap("tight", CASE_MATERIAL);  // units in their channels: side to side (loose rattled)
 
 C2   = CORE2_SIZE;
 POCKET = [C2.x / 2 + CLR, C2.y / 2 + CLR];        // pocket half-width, top (Core2 frame)
@@ -126,7 +155,7 @@ Z_UTOP = -TOP_T - UCLR;                            // unit back face (up)
 Z_UA   = Z_UTOP - UNIT_T;                          // unit face A (down)
 Z_LIP  = Z_UA - UCLR;                              // top of the lips at the rails
 Z_RAIL_BOT = Z_LIP - UNIT_LIP - LIP_TIP;
-CH_W   = UNIT_W + 2 * UCLR;                        // channel width
+CH_W   = UNIT_W + 2 * UCLR_X;                      // channel width
 CH_PITCH = CH_W + RAIL_T;
 function ch_x(i) = (i - (len(UNITS) - 1) / 2) * CH_PITCH;
 function unit_l(t) = t == "pahub" ? PAHUB_L : WEIGHT_L;
@@ -155,6 +184,24 @@ _BX = W / 2 - WALL - BOSS / 2;
 BOSSES = [[-_BX, BOSS_FRONT_Y], [_BX, BOSS_FRONT_Y],
           [-_BX, Y_BACK - BACK_T - FIT - BOSS / 2], [_BX, Y_BACK - BACK_T - FIT - BOSS / 2]];
 
+// Open-bottomed slot in the left pocket wall: covers every left-side feature's band.
+function _band(name) = let(c = core2_left_yz(name), s = core2_left_size(name))
+    [c[1] - s[0] / 2, c[1] + s[0] / 2, c[0] + s[1] / 2];   // z min, z max, y top
+SLOT_BANDS = [for (r = CORE2_LEFT) _band(r[0])];
+SLOT_Z  = [min([for (b = SLOT_BANDS) b[0]]) - CLR, max([for (b = SLOT_BANDS) b[1]]) + CLR];
+SLOT_Y1 = max([for (b = SLOT_BANDS) b[2]]) + CLR;
+
+// Power plunger, on the button's axis (runs along x).
+PL_C      = core2_left_yz("power");                  // button centre, Core2 (y, z)
+PL_AXIS   = let(q = c2w([0, PL_C[0], PL_C[1]])) [q.y, q.z];   // same, world (y, z)
+PL_BORE   = PL_D + 2 * FIT;
+PL_R_OUT  = PL_BORE / 2 + PL_WALL;                   // guide outline radius
+PL_X_STOP = -POCKET.x - PW;                          // inner guide's end: the flange stops here
+PL_X_IN   = PL_X_STOP + PL_FLANGE.y;                 // flange face towards the Core2, at rest
+PL_X_WI   = -W / 2 + WALL;                           // outer wall's inner face
+PL_L      = PL_X_IN + W / 2 + PL_PROUD;              // overall length
+PL_REST   = -C2.x / 2 - PL_X_IN;                     // flange to the Core2's side, at rest
+
 // Notches in the back plate for the Weight units' load-cell plugs.
 NOTCH_W  = HT396_PLUG.x + 2 * CLR;
 NOTCH_Z  = Z_UTOP - (UNIT_T - HT396_IN + HT396_PLUG.y) - CLR;   // notch bottom
@@ -168,6 +215,14 @@ assert(len(UNITS) * CH_PITCH + RAIL_T <= W - 2 * WALL, "Unit channels wider than
 assert(PAD_D <= BAY_W - 1, "Bolt pad does not fit the bay");
 assert(abs(BOSS_FRONT_Y - RAIL_SLOT_Y) >= BOSS / 2 + m_head_d(RAIL_BOLT) / 2 + 1,
        "Front cover bosses block the hex key path to the rail bolts");
+assert(PL_X_WI + PL_GUIDE_L <= -BOLT_X - m_head_d(RAIL_BOLT) / 2 - BOLT_PATH_CLR &&
+       PL_X_STOP - PL_GUIDE_L >= -BOLT_X + m_head_d(RAIL_BOLT) / 2 + BOLT_PATH_CLR,
+       "Plunger guides block the rail bolt's path up the bay: shorten PL_GUIDE_L");
+assert(PL_C[0] + PL_FLANGE.x / 2 + FIT <= SLOT_Y1 &&
+       PL_C[1] - PL_FLANGE.x / 2 - FIT >= SLOT_Z[0] && PL_C[1] + PL_FLANGE.x / 2 + FIT <= SLOT_Z[1],
+       "Plunger flange does not pass through the port slot");
+assert(PL_REST >= CLR, "Plunger flange would rub the Core2 going in");
+assert(PL_PROUD >= PL_REST + PL_PRESS + 0.5, "Plunger end sinks into the wall before the button clicks");
 
 // ---- Shapes shared by body and cover ----------------------------------------------------
 // Side profile (y, z) of the case, extruded along X, from z0 up to the top.
@@ -209,11 +264,13 @@ module body() {
             }
             channels();
             bosses();
+            plunger_guides();
         }
         pocket_cavity();
         window();
         port_slot();
         left_wall_holes();
+        plunger_bores();
         for (b = BOLTS) translate([b.x, b.y, -SEAT]) hole(m_clear(RAIL_BOLT), SEAT);
         for (b = BOSSES) translate([b.x, b.y, Z_BOT]) mirror([0, 0, 1]) insert_hole(COVER_SCREW);
         tongue_groove();
@@ -260,16 +317,11 @@ module window() {
     }
 }
 
-// Open-bottomed slot in the left pocket wall: the Port A plug rides up it, and the power
-// button and USB-C show through it.
-function _band(name) = let(c = core2_left_yz(name), s = core2_left_size(name))
-    [c[1] - s[0] / 2, c[1] + s[0] / 2, c[0] + s[1] / 2];   // z min, z max, y top
+// Open-bottomed slot in the left pocket wall: the Port A plug rides up it, the plunger
+// flange sits in it, and USB-C shows through it. Cut through the wall only, so the inner
+// plunger guide behind it stays whole.
 module port_slot() {
-    bands = [for (r = CORE2_LEFT) _band(r[0])];
-    z0 = min([for (b = bands) b[0]]) - CLR;
-    z1 = max([for (b = bands) b[1]]) + CLR;
-    y1 = max([for (b = bands) b[2]]) + CLR;
-    c2box([-POCKET.x - PW - 1, -POCKET.x + 1], [-200, y1], [z0, z1]);
+    c2box([-POCKET.x - PW - EPS, -POCKET.x + 1], [-200, SLOT_Y1], SLOT_Z);
 }
 
 // Hole through a side wall (along x, len long, centred on x = 0) for an outline given as
@@ -288,13 +340,33 @@ function _rect_pts(c, size) = [for (s = [[-1, -1], [1, -1], [1, 1], [-1, 1]])
 function _circle_pts(c, d, n = 32) = [for (i = [0 : n - 1])
     c + d / 2 * [cos(360 * i / n), sin(360 * i / n)]];
 
-POWER_HOLE_D = 6;           // poke hole for the power button (pen or 2 mm hex key)
 module left_wall_holes() {
-    translate([-W / 2 + WALL / 2, 0, 0]) {
-        // USB-C overmold: width along the Core2's height, thickness along its depth
+    // USB-C overmold: width along the Core2's height, thickness along its depth
+    translate([-W / 2 + WALL / 2, 0, 0])
         _drop_hole(_rect_pts(core2_left_yz("usb"), [USBC_PLUG.x + 2 * CLR, USBC_PLUG.y + 2 * CLR]), WALL + 2);
-        _drop_hole(_circle_pts(core2_left_yz("power"), POWER_HOLE_D), WALL + 2);
-    }
+}
+
+// Plunger guides: one on the outer wall, one against the pocket wall. Each hangs from the
+// top plate and ends in a 45° point under the bore, so it prints upside down unsupported.
+module plunger_guides() {
+    a = PL_AXIS;
+    r = PL_R_OUT;
+    for (xr = [[PL_X_WI - EPS, PL_X_WI + PL_GUIDE_L], [PL_X_STOP - PL_GUIDE_L, PL_X_STOP + EPS]])
+        translate([xr[0], 0, 0]) rotate([90, 0, 90]) linear_extrude(xr[1] - xr[0])
+            hull() {
+                translate([a[0] - r, a[1]]) square([2 * r, -TOP_T - a[1] + EPS]);
+                translate(a) circle(r);
+                translate([a[0], a[1] - r * sqrt(2)]) circle(0.05);
+            }
+}
+
+// Plunger bores: through the outer wall and its guide, and through the inner guide.
+module plunger_bores() {
+    pts = _circle_pts(PL_C, PL_BORE);
+    x0 = -W / 2 - 1;
+    x1 = PL_X_WI + PL_GUIDE_L + 1;
+    translate([(x0 + x1) / 2, 0, 0]) _drop_hole(pts, x1 - x0);
+    translate([PL_X_STOP - PL_GUIDE_L / 2, 0, 0]) _drop_hole(pts, PL_GUIDE_L + 2);
 }
 
 module bolt_pads() {
@@ -365,6 +437,7 @@ module cover() {
             translate([ch_x(i) - NOTCH_W / 2, Y_BACK - BACK_T - 1, NOTCH_Z]) cube([NOTCH_W, BACK_T + 2, -NOTCH_Z + 1]);
         for (b = BOSSES) translate([b.x, b.y, Z_BOT]) mirror([0, 0, 1])
             screw_hole(COVER_SCREW, FLOOR_T, head = COVER_HEAD);
+        bottom_access();
         // finger chamfer on the bottom lip, matching the window
         lip = C2.x / 2 - LIP_W;
         multmatrix(CORE_M) hull() {
@@ -391,6 +464,36 @@ module core2_support() {
     }
 }
 
+// Through the wedge and floor, along the Core2's y (the card's path): a fingertip window
+// under the microSD slot, with a 45° lead-in at the floor, and a poke hole under reset.
+module bottom_access() {
+    s = core2_bottom_xz("sd");
+    r = core2_bottom_xz("reset");
+    y_top = -POCKET.y + 1;                           // up into the empty pocket
+    module sd_win(g) c2box([s[0] - SD_ACCESS.x / 2 - g, s[0] + SD_ACCESS.x / 2 + g], [-200, y_top],
+                           [s[1] - SD_ACCESS.y / 2 - g, s[1] + SD_ACCESS.y / 2 + g]);
+    sd_win(0);
+    hull() {
+        intersection() { sd_win(0); translate([-W, -200, Z_LOW + SD_CHAMFER]) cube([2 * W, 400, EPS]); }
+        intersection() { sd_win(SD_CHAMFER + 1); translate([-W, -200, Z_LOW - 1]) cube([2 * W, 400, EPS]); }
+    }
+    multmatrix(CORE_M) translate([r[0], y_top, r[1]]) rotate([90, 0, 0]) cylinder(d = RESET_HOLE_D, h = 200);
+}
+
+// ---- Plunger -------------------------------------------------------------------------------
+// Print orientation: flange on the bed, pin up.
+module plunger_part() {
+    cylinder(d = PL_FLANGE.x, h = PL_FLANGE.y);
+    hull() {
+        cylinder(d = PL_D, h = PL_L - PL_TIP);
+        cylinder(d = PL_D - 2 * PL_TIP, h = PL_L);
+    }
+}
+// Assembled, at rest: flange against the inner guide, pin out through the left wall.
+module plunger() {
+    translate([PL_X_IN, PL_AXIS[0], PL_AXIS[1]]) rotate([0, -90, 0]) plunger_part();
+}
+
 // ---- Bought parts, world frame ---------------------------------------------------------
 RAIL_LEN = W + 60;
 // 2020 rail along X: vitamin front face -> rail bottom face (z = 0), slot at y = RAIL_SLOT_Y.
@@ -402,7 +505,8 @@ module rail_bolt(b) { translate([b.x, b.y, -SEAT]) rotate([180, 0, 0]) socket_sc
 module rail_bolts() { for (b = BOLTS) rail_bolt(b); }
 
 // Core2 with its Port A plug: goes in as one piece, up the pocket from below.
-module core2_group(bend = true) { multmatrix(CORE_M) { m5_core2(); m5_core2_porta_plug(bend); } }
+module core2_group(bend = true) { multmatrix(CORE_M) { m5_core2(); m5_core2_porta_plug(bend); m5_core2_sd_card(); } }
+module core2_sd_card() { multmatrix(CORE_M) m5_core2_sd_card(); }
 module core2_usb() { multmatrix(CORE_M) m5_core2_usb_plug(); }
 CORE_UP = [0, sin(TILT), cos(TILT)];               // the Core2's slide direction, world
 
