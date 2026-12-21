@@ -28,6 +28,7 @@ Never renumber the details. People quote the numbers.
 | A part's description, count or picture angle | `parts.json` |
 | A part's size, weight, material or settings | Nothing: they come from the STL and the `.scad` header |
 | Photos | `photos/` (strip the location data first: `magick in.jpg -auto-orient -strip out.jpg`) |
+| Photos and prices still needed | `PHOTOS.md`, `PRICES.md` (not published) |
 | Page order and menu | `NAV` in `build.py` |
 
 Page shortcodes: `{{part:id}}`, `{{gap:D1}}`, `{{fig:name|alt|caption}}`.
