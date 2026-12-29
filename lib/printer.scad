@@ -4,7 +4,7 @@
 // Change FIT_TABLE / HOLE_SHRINK / FOOT_CHAMFER ONLY after a calibration print
 // (calibration/fit_test.scad), and log the change in docs/print-log.md.
 //
-// Every part must define MATERIAL = "PLA" or "PETG" before rendering.
+// Every part must define MATERIAL = "PLA", "PETG" or "TPU" before rendering.
 
 EPS = 0.01;                          // overlap for boolean cuts
 
@@ -56,7 +56,7 @@ function _mat_col(material) =
     material == "PETG" ? 2 :
     assert(false, str("No fit values for ", material, " (lib/printer.scad FIT_TABLE)")) 0;
 
-// Gap per side for a printed-to-printed fit. gap("slide") -> 0.20 for PLA
+// Gap per side for a printed-to-printed fit. gap("slide") -> 0.10 for PLA
 function gap(fit, material = MATERIAL) = _row(FIT_TABLE, fit)[_mat_col(material)];
 
 // Diameter to model so a printed vertical hole comes out at nominal d.

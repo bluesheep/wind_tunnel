@@ -89,7 +89,7 @@ Update it when a part is finished or something about the rig is learned.
 | Airspeed display: case (base + lid) on a holster on the 2020 upright | `parts/airspeed_case_*.scad`, `parts/airspeed_case/common.scad`, `assemblies/airspeed_case.scad`, `assemblies/airspeed_mount.scad` | printed-ok 2026-12-01 |
 | Balance electronics: Core2 + PaHub + 2x Weight-I2C, under the front bottom rail | `parts/balance_case_*.scad`, `parts/balance_case/common.scad`, `assemblies/balance_case.scad` | v1 printed-ok 2026-12-02; v2 (plunger, microSD window, tighter channels) printed-ok, reported 2026-12-21 |
 | Fan exhaust guard: 2 halves + hose clip on the ruck EM 250's outlet spigot | `parts/fan_grille_half.scad` (print 2), `parts/fan_grille/common.scad`, `assemblies/fan_grille.scad` | printed-ok 2026-12-04 |
-| Clear panel clips: 4 per panel, bolted on; panel clicks into the frame flush with the inside | `parts/panel_clip.scad` (print 8), `parts/panel_clip/common.scad`, `assemblies/panel_clip.scad` | v2 (fingers printed leaning in) printed-ok 2026-12-19: 4 of 8, one panel's set; 4 still to print for the other panel. v1 test clip (2026-12-16) was bendy |
+| Clear panel clips: 4 per panel, bolted on; panel clicks into the frame flush with the inside | `parts/panel_clip.scad` (print 8), `parts/panel_clip/common.scad`, `assemblies/panel_clip.scad` | v2 (fingers printed leaning in) printed-ok 2026-12-19: 4 of 8, one panel's set; 4 still to print for the other panel. The inlet box's clear panel takes 4 more of the same clip (not recorded as printed). v1 test clip (2026-12-16) was bendy |
 | LED light: Neewer 176S on a tilting bracket on the back top rail | `parts/light_mount_base.scad`, `parts/light_mount_carrier.scad`, `parts/light_mount/common.scad`, `assemblies/light_mount.scad` | printed-ok 2026-12-06 |
 | Car mount: clamp on the steel rule, 3 mm rod through the car's tether guides | `parts/car_mount_*.scad` (clamp, plate, block, print 2 collars), `parts/car_mount/common.scad`, `assemblies/car_mount.scad` | draft 2026-12-28; collars printed ok 2026-12-29, clamp, plate and block not printed |
 | Smoke rake, one outlet: strut in the existing Rake Base on the inlet floor | `parts/smoke_rake_*.scad` (print 2 mids), `parts/smoke_rake_nozzle.json`, `parts/smoke_rake/common.scad`, `assemblies/smoke_rake.scad` | printed-ok, reported 2026-12-21 |
@@ -104,11 +104,11 @@ Update it when a part is finished or something about the rig is learned.
   stops it turning. The case slides in from the right (tubes) end under two 2 mm lips to an
   end stop. Assembly order is in the `common.scad` header.
 - **All PLA.** Because of that, the holster bolt needs re-tightening about a week after
-  fitting (about 2026-12-08).
+  fitting (due about 2026-12-08; not recorded as done).
 
 **Open items** (none blocks use):
 
-1. **Firmware:** the display is now landscape, so the firmware has to rotate the screen.
+1. ~~Firmware has to rotate the screen~~: done. `firmware/airspeed/landscape.py` turns it (`ROTATION = 90`).
 2. **USB plug:** it overhangs the window frame by about 25 mm. If it gets in the way, add an
    X offset parameter to `CASE_M` in `common.scad`. No such parameter exists yet.
 3. **Not measured:** V-slot sizes, perf board thickness, the USB-C height on the display
@@ -135,7 +135,7 @@ Update it when a part is finished or something about the rig is learned.
 
 **Open items** (none blocks use):
 
-1. **Rail bolts:** re-tighten about 2026-12-09 (PLA creeps).
+1. **Rail bolts:** re-tighten (PLA creeps). Due about 2026-12-09; not recorded as done.
 2. **Not measured:** Core2 side-port positions (scaled off the drawing), PaHub output
    socket positions, Grove and HT3.96 plug sizes, USB-C overmold size. They fitted fine with
    these values. Measure them only if a fit goes wrong (`lib/vitamins/m5stack.scad`).

@@ -6,7 +6,7 @@
 // ORIENTATION: As modelled. Plate and peg flat on the bed.
 // SUPPORTS:    None
 // INFILL:      3 walls, 15% gyroid
-// STATUS:      draft
+// STATUS:      printed-ok in PLA (2026-11-30, see docs/print-log.md). PETG not printed yet
 // SOURCE:      Original
 //
 // HOW TO READ IT — always test from the TOP face of the plate.

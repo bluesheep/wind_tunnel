@@ -14,4 +14,7 @@ MicroPython for the Waveshare ESP32-C6-Touch-LCD-1.47 with a Sensirion SDP810-50
 PORT=/dev/cu.usbmodem101 ./deploy.sh
 ```
 
+It starts in landscape, for a case on the right-hand upright. If the screen is upside down, change
+`ROTATION = 90` to `270` in `landscape.py`, and the 90 in `('landscape', 90)` to 270 in `main.py`.
+
 Wiring and first-time setup are on the guide's Airspeed display page.

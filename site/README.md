@@ -1,5 +1,7 @@
 # The web guide
 
+The guide is live at https://bluesheep.github.io/wind-tunnel-guide/. This folder is its source.
+
 Builds a plain HTML site into `out/site/`. Needs OpenSCAD and ImageMagick, no Python packages.
 
 ```bash
@@ -53,7 +55,7 @@ email address, a private share link) would reach the site. Put your own names in
 
 ## Publish on GitHub Pages
 
-Publish only the built site, from its own public repo.
+Publish only the built site, from its own public repo (`wind-tunnel-guide`). Steps 1, 2 and 5 are done.
 
 1. Create an empty public repo on GitHub, and clone it next to this one as `../wind-tunnel-guide`.
 2. In that clone, set `git config user.email` to your GitHub noreply address.

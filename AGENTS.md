@@ -3,6 +3,8 @@
 Rules for any agent (or human) designing parts in this repo.
 Goal: **every part can be regenerated exactly, and nothing is designed twice.**
 
+**This repo is public** (since 2026-12-29). Read section 10 before committing or pushing.
+
 ---
 
 ## 1. Golden rules
@@ -111,6 +113,7 @@ On hand (source of truth: `STOCK_*` tables at the top of `lib/fit.scad`):
 | Bolts, standard lengths | M3, M4, M5 |
 | M3 head types | Socket cap (`"socket"`), countersunk (`"csk"`), domed button/pan (`"dome"`) |
 | M4, M5 head types | Socket cap |
+| Grub (set) screws | M3 (`STOCK_GRUBS`) |
 | Heat-set inserts | M3 only |
 | T-nuts (2020 profile) | M5 drop-in / hammer (`STOCK_TNUTS`) |
 
@@ -146,6 +149,7 @@ Printed-to-printed parts use `gap()`. Metal-in-plastic (screws, rods, bearings, 
 ## 5. Repo layout
 
 ```
+README.md            front page: what this is and where to start
 AGENTS.md            this file
 CLAUDE.md            imports AGENTS.md for Claude Code
 Makefile             build entry point
@@ -161,7 +165,8 @@ parts/
   <name>.scad        one printable part per file, in print orientation
   <name>.json        optional variants (customizer parameter sets)
   <project>/common.scad   shared geometry for a multi-part design (not built directly)
-  fusion/            older parts drawn in Fusion 360: committed STLs, source and licence in its README
+  fusion/            19 older parts drawn in Fusion 360: committed STLs, source and licence in its README.
+                     The Fusion files themselves (*.f3z) are git-ignored
 assemblies/
   <project>.scad     printed parts + vitamins; MODE view / section / clash. Never printed.
 calibration/
@@ -171,6 +176,7 @@ scripts/
 docs/
   print-log.md       every print, what happened, what changed
   wind-tunnel.md     the rig, parts already on it, open items, lessons (read first)
+  labels.md          the stickers on the rig; label-placement.html says where each one goes
   datasheets/        makers' data sheets for bought parts (never published on the site)
 firmware/            programs for the airspeed display and the force balance
 site/                the web guide (site/README.md); `make site` builds it into out/site/
@@ -181,7 +187,8 @@ out/                 generated, git-ignored
 
 ## 6. Workflow for a new part
 
-1. Read `lib/` (all five files are short) and `docs/wind-tunnel.md`.
+1. Read `lib/` (all five files are short). For a part on the wind tunnel, also read `docs/wind-tunnel.md`.
+   For any other part, write "Not part of the wind tunnel" in its header and leave that file alone.
 2. `cp parts/_template.scad parts/<name>.scad`. Names: lowercase, underscores, noun first (`fan_mount_80mm`, `tube_clamp_25mm`).
 3. Fill the header: purpose, material and why, profile, orientation, supports, hardware, status.
 4. Put every dimension in the `/* [Parameters] */` block with units.
@@ -193,7 +200,8 @@ out/                 generated, git-ignored
    - No overhang over 45° unless the header says supports are needed
    - Parts that hold bought parts: `make clash` says `ok`, and `make out/<project>.png` looks right
 7. Report to the user: file, material, profile, orientation, supports, hardware list, size, mass, then `open -a ElegooSlicer out/<name>.stl`.
-8. After printing: add a line to `docs/print-log.md`. If a fit was off, change `lib/printer.scad` and say which calibration it came from.
+8. After printing: add a line to `docs/print-log.md` and update `STATUS:` in the part header, plus the
+   parts table in `docs/wind-tunnel.md` if it's on the rig. If a fit was off, change `lib/printer.scad` and say which calibration it came from.
 
 ---
 
@@ -205,6 +213,7 @@ make out/foo.stl           # build one part
 make out/foo.png           # render a preview image (agents: look at this)
 make info                  # size, volume, mass for every STL in out/
 make clash                 # every assembly: no overlap when assembled, or on the way in
+make site                  # build the web guide into out/site/ (see site/README.md)
 make variant PART=foo SET=long   # build parts/foo.scad with set "long" from parts/foo.json
 make clean
 open -a ElegooSlicer out/foo.stl
@@ -234,3 +243,16 @@ Override a parameter for a one-off check: `openscad -D 'length=120' -o /tmp/x.st
 - Import an external STL without recording its source and licence in the part header
 - Add supports to fix a design problem that a chamfer, teardrop or reorientation would fix
 - Change `lib/printer.scad` without a calibration print backing the new number
+
+---
+
+## 10. Public repo: what stays out
+
+1. **No personal data** in files, file names, photos or commit messages: no names, email addresses, home
+   folder paths (write `~/`), private links or order details. Strip photos of location data first.
+2. **Commit with the GitHub noreply address.** It is set in this clone's git config. Set it again in a new clone.
+3. **Never push history from before 2026-12-29.** It was rewritten to remove personal data, so older commit IDs
+   don't exist here. The IDs in `docs/print-log.md` are the new ones.
+4. **Git-ignored on purpose:** `site/PRICES.md`, `site/private_words.txt` and `parts/fusion/*.f3z`.
+   Don't force-add them. They are not backed up by a push.
+5. Ask the owner before pushing.

@@ -23,7 +23,7 @@ They are in the order that means taking the tunnel apart once.
 
 ## 3. Underneath (about 5 minutes)
 
-- [ ] **11. must: strut and load cells from underneath** (D2)
+- [ ] **11. must: strut (the steel rule) and load cells from underneath** (D2)
 - [ ] **12. must: strut and load cells from the side**, showing how the two cells join (D2)
 - [ ] **13. must: load-cell wires in the orange terminals**, close enough to read the letters (D17)
 

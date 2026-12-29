@@ -5,7 +5,7 @@
    "answer": "All the printed parts are our own designs, and they're free to use. Copy, change, share or sell them. You don't need to ask or give credit (<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>)."},
   {"id": "D2", "level": "blocks",
    "ask": "How does the strut reach the two load cells?",
-   "until": "We need drawings or photos of the strut, how the model sits on it, the hole in the floor, how each load cell is mounted, and what stops one cell feeling the other's load."},
+   "until": "Our strut is a 200 mm steel rule, standing edge-on to the wind. We still need drawings or photos of how the model sits on it, the hole in the floor, how each load cell is mounted, and what stops one cell feeling the other's load."},
   {"id": "D3", "level": "blocks",
    "ask": "How long is the inlet box on the outside: 350 or 390 mm?",
    "until": "Not known until 2026-12-21.",
