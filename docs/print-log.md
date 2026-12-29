@@ -7,6 +7,7 @@ One row per print, newest first.
 
 | Date | Part (variant) | Commit | Material | Profile | Result | Change made |
 |---|---|---|---|---|---|---|
+| 2026-12-29 | car_mount_collar (number printed not reported) | 5ed1b42 + uncommitted car_mount files | TPU | not reported (advised: 0.20mm Standard @Elegoo CC2 0.4 nozzle - Copy (TPU), 100% infill, 5 mm brim) | ok | none. Slides onto the 3 mm knitting needle and takes 50 g or more, pressed against a kitchen scale, before it slips (user). Bore printed 2.6 mm (`COLLAR_SQZ` 0.4). Estimated drag to resist: 4-10 g at 10 m/s. |
 | not recorded (reported 2026-12-21) | smoke rake: foot, mids, head, nozzle with the thicker wall (which bore not reported) | not reported | not reported | not reported | ok | none. User: "printed, works". |
 | not recorded (reported 2026-12-21) | balance_case v2: body, cover, plunger | not reported | not reported | not reported | ok | none. User: "printed, fits". |
 | 2026-12-19 | smoke rake nozzle (which bore, and whether the chat's STL or the repo's, not reported) | not reported (chat STL, or 4fd52ad + uncommitted smoke_rake files) | PLA | not reported | hard to print: wobbles near the top | `parts/smoke_rake/common.scad` NOZ_WALL 1.35 → 2.25: tube OD for the 4 mm bore 6.7 → 8.5 (about 2.8× stiffer), 6 mm bore now a straight 10 mm OD (about 2× stiffer). Header now says print 3-4 at once. |

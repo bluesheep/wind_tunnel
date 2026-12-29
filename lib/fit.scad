@@ -8,6 +8,7 @@
 STOCK_SCREWS  = [["M3", ["socket", "csk", "dome"]],  // head types on hand per size
                  ["M4", ["socket"]],
                  ["M5", ["socket"]]];
+STOCK_GRUBS   = ["M3"];                              // headless set screws (user, 2026-12-29)
 STOCK_INSERTS = ["M3"];
 STOCK_TNUTS   = ["M5"];                              // drop-in / hammer, for 2020 profile
 STOCK_LENGTHS = [6, 8, 10, 12, 16, 20, 25, 30, 35, 40];  // mm, ISO preferred lengths

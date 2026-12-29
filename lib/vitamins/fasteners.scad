@@ -19,6 +19,12 @@ module dome_screw(size, l) {
     }
 }
 
+// Grub (set) screw, flat point (ISO 4026). Origin: centre of the outer, hex-socket end.
+// Body runs -Z to -l, as the others' shanks do.
+module grub_screw(size, l) {
+    color("#444") translate([0, 0, -l]) cylinder(d = m_d(size), h = l);
+}
+
 // Countersunk screw (ISO 10642), head the size screw_hole(..., "csk") cuts for.
 // Origin: centre of the flat top of the head. Head cone and shank run -Z; l is the
 // overall length, head included (how countersunk screws are sold).

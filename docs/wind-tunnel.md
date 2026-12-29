@@ -40,7 +40,9 @@ Update it when a part is finished or something about the rig is learned.
   down in water (38 s = 0.8 L/min). Run the coil in bursts of about 10 s and never dry; plain
   PG/VG only; vent the exhaust outdoors. The cell's wrap looked torn at the wire end in the
   photo: re-wrap it before closing the case.
-- **Model and balance:** the model stands on a strut up through the floor. The two load
+- **Model and balance:** the model stands on a strut up through the floor: a 200 mm steel rule,
+  edge-on to the wind, "appears to be 16 x 0.5", its hanging-hole end at the bottom (user, 2026-12-28).
+  Not recorded: where the floor slot is, and how long the rule stands free above its lower clamp. The two load
   cells (read by the balance case's Weight-I2C units) measure lift and drag. Which plug is
   which isn't recorded. The lift cell was calibrated again after August 2026 (user, 2026-12-21), but the new
   numbers are only on the Core2: `firmware/balance/lift_drag.py` still has the old ones.
@@ -89,6 +91,7 @@ Update it when a part is finished or something about the rig is learned.
 | Fan exhaust guard: 2 halves + hose clip on the ruck EM 250's outlet spigot | `parts/fan_grille_half.scad` (print 2), `parts/fan_grille/common.scad`, `assemblies/fan_grille.scad` | printed-ok 2026-12-04 |
 | Clear panel clips: 4 per panel, bolted on; panel clicks into the frame flush with the inside | `parts/panel_clip.scad` (print 8), `parts/panel_clip/common.scad`, `assemblies/panel_clip.scad` | v2 (fingers printed leaning in) printed-ok 2026-12-19: 4 of 8, one panel's set; 4 still to print for the other panel. v1 test clip (2026-12-16) was bendy |
 | LED light: Neewer 176S on a tilting bracket on the back top rail | `parts/light_mount_base.scad`, `parts/light_mount_carrier.scad`, `parts/light_mount/common.scad`, `assemblies/light_mount.scad` | printed-ok 2026-12-06 |
+| Car mount: clamp on the steel rule, 3 mm rod through the car's tether guides | `parts/car_mount_*.scad` (clamp, plate, block, print 2 collars), `parts/car_mount/common.scad`, `assemblies/car_mount.scad` | draft 2026-12-28; collars printed ok 2026-12-29, clamp, plate and block not printed |
 | Smoke rake, one outlet: strut in the existing Rake Base on the inlet floor | `parts/smoke_rake_*.scad` (print 2 mids), `parts/smoke_rake_nozzle.json`, `parts/smoke_rake/common.scad`, `assemblies/smoke_rake.scad` | printed-ok, reported 2026-12-21 |
 
 ### Airspeed display
@@ -250,6 +253,38 @@ Update it when a part is finished or something about the rig is learned.
    The chat's foot still has the 36 mm tail.
 3. **Streak heights are estimates.** Check them with smoke. For in-between heights, add a
    parameter set with another `STEP_TEST` for `smoke_rake_mid`.
+
+### Car mount
+
+- **What:** holds a STEM Racing car on the rule without glue or marks. A 3 mm rod (the user's
+  230 mm double-ended knitting needle, uncut) runs through
+  both tether guides (3.5-6 mm holes by regulation) and through an aerofoil clamp under the car. The
+  body rests on soft foam on the clamp's pad. Assembly order and what holds each part: header of
+  `parts/car_mount/common.scad`. Car model: `lib/vitamins/stem_car.scad` (team drawings v8).
+- **Clamp on rule is grip only** (user's choice, 2026-12-28, instead of notching the rule).
+  Clamp and plate are PLA (user's choice, 2026-12-29), which creeps: re-tighten the two plate screws
+  about a week after fitting, and check them before each session.
+- **Support block (`car_mount_block`) in while a car goes on, OUT before zeroing.** The load cells are
+  SparkFun 500 g, and a firm push can pass their overload limit (150% safe, 200% breaking, from a
+  general TAL221 data sheet, not confirmed for these cells). The block carries pushes into the floor
+  while its tab is held down. It also sets the rule's height: the clamp just rests on it.
+- **Compare cars, don't quote absolute drag:** the mount fills about 48% of the channel under the
+  car (calculated). Measure the mount alone with no car and subtract it. Racing-car models are
+  sensitive to their supports and no reliable correction exists (SAE 2006-01-0565).
+- **Sideways the rule is soft:** about 5-6 Hz and 1 mm per 10 g, if 100 mm stands free (calculated).
+  The wheels are only 1 mm off the floor.
+
+**Open items:**
+
+1. **Measure on the real car before printing:** tether guide hole height above the table
+   (`GUIDE_Z`, 5.5 from the drawings) and underside height (`CAR_UNDER`, 17). The user says one
+   guide is missing from the drawings (2026-12-28).
+2. **Needle and rule fits are untested:** both use the PLA `gap("slide")`, which was measured between
+   printed parts, not on metal or on a long horizontal hole.
+3. **Foam is untested.** 4 small pieces, trimmed on a kitchen scale to 100-150 g when pressed to 1 mm. A
+   full-size piece could overload the tether guides. The sums use typical foam stiffness and a 50 g car.
+4. **Room behind the rule:** the needle reaches 265 mm downstream of the rule's centre while the car goes on.
+   Not measured in the chamber. The needle must also miss the front wing (not in the car model).
 
 ## Lessons for the next part
 
