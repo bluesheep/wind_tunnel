@@ -1,3 +1,7 @@
 out/
 .DS_Store
 __pycache__/
+# Private: kept on the owner's computer only
+site/PRICES.md
+site/private_words.txt
+parts/fusion/*.f3z

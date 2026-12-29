@@ -16,7 +16,7 @@
 
 ## Notes
 
-- `exhaust_chamber.f3z` is the owner's "Fan Chamber" design. It also holds the bodies for `safety_grille` and
+- `exhaust_chamber.f3z`, the owner's "Fan Chamber" design, is kept out of this repo (git-ignored). It also holds the bodies for `safety_grille` and
   `pitot_holder`, and a linked 3D model of a Pitot tube that somebody else drew (source not recorded).
   **Don't publish it:** that model isn't ours to license, and the file contains a home folder path.
 - The two hose holes in the exhaust chamber's roof were drilled by hand, so the STL doesn't have them.

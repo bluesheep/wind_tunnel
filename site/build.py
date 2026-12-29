@@ -62,6 +62,12 @@ NAMES = {f: n for f, n, _ in ORDER}
 PRIVATE = re.compile(
     r"/Users/|claude\.ai/share|[\w.+-]+@[\w-]+\.(?:me|co|com|org|net|uk|io)\b",
     re.I)
+# Your own names and account names, one per line, in a file that git ignores.
+_words = Path(__file__).parent / "private_words.txt"
+if _words.exists():
+    _w = [re.escape(l.strip()) for l in _words.read_text().splitlines() if l.strip()]
+    if _w:
+        PRIVATE = re.compile(PRIVATE.pattern + r"|\b(?:" + "|".join(_w) + r")\b", re.I)
 REDACT = [(re.compile(r", shared at\s*\n?//\s*https://claude\.ai/share/\S+\)"), ")"),
           (re.compile(r"https://claude\.ai/share/[\w-]+"), "(private link)")]
 

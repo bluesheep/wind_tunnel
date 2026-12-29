@@ -28,7 +28,7 @@ Never renumber the details. People quote the numbers.
 | A part's description, count or picture angle | `parts.json` |
 | A part's size, weight, material or settings | Nothing: they come from the STL and the `.scad` header |
 | Photos | `photos/` (strip the location data first: `magick in.jpg -auto-orient -strip out.jpg`) |
-| Photos and prices still needed | `PHOTOS.md`, `PRICES.md` (not published) |
+| Photos and prices still needed | `PHOTOS.md`, `PRICES.md` (not on the site; `PRICES.md` is git-ignored) |
 | Page order and menu | `NAV` in `build.py` |
 
 Page shortcodes: `{{part:id}}`, `{{gap:D1}}`, `{{fig:name|alt|caption}}`.
@@ -48,12 +48,12 @@ marks them "No drawing file". To hide their downloads, set `publish_original_stl
 ## What the build checks
 
 It stops if a link, picture or anchor is broken, or if private text (a home folder path, an
-email address, a private share link) would reach the site.
+email address, a private share link) would reach the site. Put your own names in
+`private_words.txt`, one per line, and it checks for those too. Git ignores that file.
 
 ## Publish on GitHub Pages
 
-Publish only the built site, from its own public repo. This repo's history has a personal
-email address in every commit.
+Publish only the built site, from its own public repo.
 
 1. Create an empty public repo on GitHub, and clone it next to this one as `../wind-tunnel-guide`.
 2. In that clone, set `git config user.email` to your GitHub noreply address.

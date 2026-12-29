@@ -18,7 +18,7 @@ LAYER_H      = 0.20;                 // "0.20mm Standard @Elegoo CC2 0.4 nozzle"
 
 // ---- Fits -----------------------------------------------------------------
 // Gap PER SIDE between two PRINTED parts, mm.
-// PLA:  measured, fit_test 2026-11-30 (commit eef863e, 0.20mm Standard). Peg printed Ø7.90.
+// PLA:  measured, fit_test 2026-11-30 (commit f83a41c, 0.20mm Standard). Peg printed Ø7.90.
 //       tight/slide/loose = smallest hole label with that fit. press and pip were not
 //       directly testable: press is below the smallest hole (0.05 was already tight),
 //       pip = slide + 0.20.
